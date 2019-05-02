@@ -14,13 +14,13 @@ The Tile class contains its level of sand as an Integer, and an Array of its nei
 * Array **pointsIndexes**
 * Integer **limit**
 ## Methods
-* static Tile **squareTile**
+### _static_ Tile squareTile
 > /js/Tiling.js
 
-* static Tile **triTile**
+### _static_ Tile triTile
 > /js/TriTiling.js
 
-* static Tile **hexTile**
+### _static_ Tile hexTile
 > /js/HexTiling.js
 
 
