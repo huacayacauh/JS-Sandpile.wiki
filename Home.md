@@ -1,2 +1,6 @@
-Welcome to the TER_SandPile wiki!
-Ceci est un projet TER
+# JS_Sandpiles Wiki
+The JS_Sandpiles app is a simple JavaScript implementation of the [Abelian sandpile model](https://en.wikipedia.org/wiki/Abelian_sandpile_model).
+
+The app contains a few tiling presets such as Square tiling, Hexagonal tiling or Penrose tilings, and can extend to any arbitrary graph.
+
+*Cool pictures*
