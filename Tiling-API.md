@@ -1,6 +1,6 @@
 The implementation of Sandpiles is made with two classes, the Tile class and the Tiling class.
 
-The Tile class contains its level of sand as an Integer, and an Array of its neighboors. On the other hand, the Tiling class is mainly Array of Tile objects, and the THREE.js representation of that Array.
+The Tile class contains mainly its level of sand as an Integer, and an Array of its neighboors. On the other hand, the Tiling class is simply Array of Tile objects, and the THREE.js representation of that Array.
 
 # Tile class 
 > /js/Tiling.js
@@ -8,9 +8,9 @@ The Tile class contains its level of sand as an Integer, and an Array of its nei
 `Tile(int id, Array neighboors, Array points, Integer toppleLimit)`
 ## Attributes
 * Integer **id**
-* Integer **prevSand**
 * Integer **sand**
 * Array **neighboors**
+* Integer **prevSand**
 * Array **pointsIndexes**
 * Integer **limit**
 ## Methods
