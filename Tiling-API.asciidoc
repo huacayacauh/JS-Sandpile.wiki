@@ -5,15 +5,15 @@ The Tile class contains mainly its level of sand as an Integer, and an Array of 
 # Tile class 
 > /js/Tiling.js
 
-`Tile (int id, Array<Tile> neighboors, Array<Number> points, Integer toppleLimit)`
+`Tile (Int id, Array<Number> neighboors, Array<Number> points, Integer toppleLimit)`
 
 ## Attributes
-* Integer **id**
-* Integer **sand**
-* Array **neighboors**
-* Integer **prevSand**
-* Array **pointsIndexes**
-* Integer **limit**
+* Number **id**
+* Number **sand**
+* Array<Number> **neighboors**
+* Number **prevSand**
+* Array<Number> **pointsIndexes**
+* Number**limit**
 
 ## Methods
 
