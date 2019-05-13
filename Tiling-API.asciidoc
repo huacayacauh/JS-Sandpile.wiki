@@ -87,16 +87,3 @@ Check every 20 iterations if consecutives Tilings are the same.
 
 ### get_stats()
 Returns {"Mean": Number, "Std": Number }
-
-### _static_ Tile hexTile
-> /js/HexTiling.js
-Create a Tile corresponding to an hexagonal tile on a triangular grid.
-
-
-
-
-## Hello
-### Hey
-> wow
-***
-impressive
