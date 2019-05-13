@@ -38,22 +38,55 @@ Create a Tile corresponding to an hexagonal tile on a triangular grid.
 `Tiling (Array<Number> points, Array<Number> colors, Array<Tile> tiles, Array<THREE.Color> colormap)`
 
 ## Attributes
-* Integer **id**
-* Integer **sand**
-* Array **neighboors**
-* Integer **prevSand**
-* Array **pointsIndexes**
-* Integer **limit**
+* Array<Tile> **tiles**
+* THREE.Mesh **mesh**
+* Array<THREE.Float32BufferAttribute[3]> **points**
+* Array<THREE.Float32BufferAttribute[3]> **colors**
+* Dict<Number, Number> **indexDict**
+`Associate the points of the mesh to their corresponding Tile`
+
+* Array<THREE.Color> **cmap**
+* Number **selectedIndex**
 
 ## Methods
-
-### _static_ Tile squareTile (Int x, Int y, Int xMax, Int yMax)
 > /js/Tiling.js
-Create a Tile corresponding to a square tile on a xMax per yMax square grid.
 
-### _static_ Tile triTile
-> /js/TriTiling.js
-Create a Tile corresponding to a triangular tile on a triangular grid.
+### void Iterate ()
+
+### void add(Number index, Number amount)
+
+### void addEverywhere(Number amount)
+
+### void addRandom(Number amount)
+
+### void removeRandom(Number amount)
+
+### void remove(Number index, Number amount)
+
+### void removeEverywhere(Number index, Number amount)
+
+### void addConfiguration(Tiling otherTiling)
+
+### void removeConfiguration(Tiling otherTiling)
+
+### void addMaxStable()
+
+### void clear()
+
+### Tiling getDual()
+
+### Tiling copy()
+
+### void Stabilize()
+Warning : blocks the page until done.
+Check every 20 iterations if consecutives Tilings are the same.
+
+### void colorTile(Number index, _THREE.js color_)
+
+### void colorTiles()
+
+### get_stats()
+Returns {"Mean": Number, "Std": Number }
 
 ### _static_ Tile hexTile
 > /js/HexTiling.js
