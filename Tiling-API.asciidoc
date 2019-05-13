@@ -43,7 +43,8 @@ Create a Tile corresponding to an hexagonal tile on a triangular grid.
 * Array<THREE.Float32BufferAttribute[3]> **points**
 * Array<THREE.Float32BufferAttribute[3]> **colors**
 * Dict<Number, Number> **indexDict**
-`Associate the points of the mesh to their corresponding Tile`
+
+Associate the points of the mesh to their corresponding Tile
 
 * Array<THREE.Color> **cmap**
 * Number **selectedIndex**
