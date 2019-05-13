@@ -3,4 +3,4 @@ The JS_Sandpiles app is a simple JavaScript implementation of the [Abelian sandp
 
 The app contains a few tiling presets such as Square tiling, Hexagonal tiling or Penrose tilings, and can extend to any arbitrary graph.
 
-![Sandpile identity](https://imgur.com/jiGK5mX)
+![Sandpile identity](https://i.imgur.com/jiGK5mX.png)
