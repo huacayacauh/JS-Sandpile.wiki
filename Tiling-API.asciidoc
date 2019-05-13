@@ -78,7 +78,7 @@ Associate the points of the mesh to their corresponding Tile
 
 ### Tiling copy()
 
-### void Stabilize()
+### void stabilize()
 Warning : blocks the page until done.
 Check every 20 iterations if consecutives Tilings are the same.
 
