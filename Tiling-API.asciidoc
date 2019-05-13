@@ -6,6 +6,7 @@ The Tile class contains mainly its level of sand as an Integer, and an Array of 
 > /js/Tiling.js
 
 `Tile (int id, Array<Tile> neighboors, Array<Number> points, Integer toppleLimit)`
+
 ## Attributes
 * Integer **id**
 * Integer **sand**
@@ -13,10 +14,13 @@ The Tile class contains mainly its level of sand as an Integer, and an Array of 
 * Integer **prevSand**
 * Array **pointsIndexes**
 * Integer **limit**
+
 ## Methods
+
 ### _static_ Tile squareTile (Int x, Int y, Int xMax, Int yMax)
 > /js/Tiling.js
 Create a Tile corresponding to a square tile on a xMax per yMax square grid.
+
 ### _static_ Tile triTile
 > /js/TriTiling.js
 Create a Tile corresponding to a triangular tile on a triangular grid.
@@ -32,6 +36,7 @@ Create a Tile corresponding to an hexagonal tile on a triangular grid.
 > /js/Tiling.js
 
 `Tiling (Array<Number> points, Array<Number> colors, Array<Tile> tiles, Array<THREE.Color> colormap)`
+
 ## Attributes
 * Integer **id**
 * Integer **sand**
@@ -39,10 +44,13 @@ Create a Tile corresponding to an hexagonal tile on a triangular grid.
 * Integer **prevSand**
 * Array **pointsIndexes**
 * Integer **limit**
+
 ## Methods
+
 ### _static_ Tile squareTile (Int x, Int y, Int xMax, Int yMax)
 > /js/Tiling.js
 Create a Tile corresponding to a square tile on a xMax per yMax square grid.
+
 ### _static_ Tile triTile
 > /js/TriTiling.js
 Create a Tile corresponding to a triangular tile on a triangular grid.
