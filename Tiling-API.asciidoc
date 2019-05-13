@@ -52,7 +52,7 @@ Associate the points of the mesh to their corresponding Tile
 ## Methods
 > /js/Tiling.js
 
-### void Iterate ()
+### void iterate ()
 
 ### void add(Number index, Number amount)
 
