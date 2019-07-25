@@ -1,6 +1,10 @@
-# JS_Sandpiles Wiki
-The JS_Sandpiles app is a simple JavaScript implementation of the [Abelian sandpile model](https://en.wikipedia.org/wiki/Abelian_sandpile_model).
+# JS-SandPile
 
-The app contains a few tiling presets such as Square tiling, Hexagonal tiling or Penrose tilings, and can extend to any arbitrary graph.
+The JS_Sandpiles app is a simple JavaScript implementation of the [Abelian sandpile model](https://en.wikipedia.org/wiki/Abelian_sandpile_model). The app contains a few tiling presets such as Square and Hexagonal grid, or Penrose tilings, and can extend to arbitrary graph.
 
-![Sandpile identity](https://i.imgur.com/jiGK5mX.png)
+Feel free to contact us for any additional information.
+
+# Install
+
+1. Clone
+2. Open ``Sandpiles.html``
