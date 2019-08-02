@@ -1,3 +1,5 @@
+Tiling.js contains the implementation of the model itself, and nothing related to any presets, feature or layout.
+
 The implementation of Sandpiles is made with two classes, the Tile class and the Tiling class.
 
 The Tile contains mainly its level of sand as an Integer, and an Array of its neighboors. On the other hand, the Tiling class is simply an Array of Tile objects, and the THREE.js representation of that Array.
