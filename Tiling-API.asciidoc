@@ -1,6 +1,6 @@
 The implementation of Sandpiles is made with two classes, the Tile class and the Tiling class.
 
-The Tile class contains mainly its level of sand as an Integer, and an Array of its neighboors. On the other hand, the Tiling class is simply Array of Tile objects, and the THREE.js representation of that Array.
+The Tile contains mainly its level of sand as an Integer, and an Array of its neighboors. On the other hand, the Tiling class is simply an Array of Tile objects, and the THREE.js representation of that Array.
 
 # Tile class 
 > /js/Tiling.js
@@ -13,23 +13,7 @@ The Tile class contains mainly its level of sand as an Integer, and an Array of 
 * Array<Number> **neighboors**
 * Number **prevSand**
 * Array<Number> **pointsIndexes**
-* Number**limit**
-
-## Methods
-
-### _static_ Tile squareTile (Int x, Int y, Int xMax, Int yMax)
-> /js/Tiling.js
-Create a Tile corresponding to a square tile on a xMax per yMax square grid.
-
-### _static_ Tile triTile
-> /js/TriTiling.js
-Create a Tile corresponding to a triangular tile on a triangular grid.
-
-### _static_ Tile hexTile
-> /js/HexTiling.js
-Create a Tile corresponding to an hexagonal tile on a triangular grid.
-
-
+* Number **limit**
 
 
 # Tiling class 
@@ -85,6 +69,3 @@ Check every 20 iterations if consecutives Tilings are the same.
 ### void colorTile(Number index, _THREE.js color_)
 
 ### void colorTiles()
-
-### get_stats()
-Returns {"Mean": Number, "Std": Number }
