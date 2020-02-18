@@ -8,3 +8,9 @@ Feel free to contact us for any additional information.
 
 1. Clone
 2. Open ``Sandpiles.html``
+
+# Gallery
+
+Here are a few examples of execution.
+
+//TODO
