@@ -1,5 +1,3 @@
-# Quick start
-
 Welcome to JS-Sandpile ! Once the application is installed, you can start simulating sandpiles.
 
 The application is divided into 3 distinct parts :  
