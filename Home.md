@@ -12,7 +12,7 @@ Feel free to contact us for any additional information.
 # Gallery
 
 Here are a few examples of execution.
-![Sandpile-1](imgur.com/DOGTnr6.png)
+![Sandpile-1](https://imgur.com/DOGTnr6.png)
 ![Sandpile-2](imgur.com/9U3mnMe.png)
 ![Sandpile-3](imgur.com/jJqKjxw.png)
 ![Sandpile-4](imgur.com/yw05qO8.png)
