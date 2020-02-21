@@ -1,6 +1,6 @@
 **All files except Tiling Presets currently contains indexed parts, in order to simplify code navigation.**
 
-**This part of the wiki is generated through a (rather ugly) python script and compiles all descriptions and references of indexed parts.**
+**This part of the wiki is generated through a (rather ugly) python script and compiles all descriptions and references of indexed parts. It is strongly advised to search anything here before diving into the code.**
 
 # app.js
 
@@ -151,6 +151,68 @@
 	// ################################################
 
 
+# Tiling.js
+
+	// ################################################
+	//
+	// 	[ 1.0 ] 	Representation of any Tile
+	//
+	//		The tile contains a list of its neighbors,
+	//		all tiles are included in a Tiling.			
+	//		See [ 2.0 ]
+	//
+	// ################################################
+	// ################################################
+	//
+	// 	[ 2.0 ] 	Representation of any Tiling
+	//			
+	//		This class contains maily a list of
+	//		Tiles, which themselves contains 
+	//		references to their neighbors.
+	//
+	//		This class also contains the THREE.js
+	//		Object displayed in the app.
+	//
+	// ################################################
+
+		// ------------------------------------------------
+		// 	[ 2.1 ] 	The class takes in lists
+		//				of numbers, which are packed
+		//				3 by 3 to create the points
+		//				of the figure and their colors.
+		//				
+		//		Things could be improved a bit here,
+		//		colormap should be optional, WireFrame
+		//		should be constructed and not given.
+		//				
+		// ------------------------------------------------
+
+
+		// ------------------------------------------------
+		// 	[ 2.2 ] 	Apply one sandpile step
+		// ------------------------------------------------
+
+
+		// ------------------------------------------------
+		// 	[ 2.3 ] 	Basic operation functions
+		// ------------------------------------------------
+
+
+		// ------------------------------------------------
+		// 	[ 2.4 ] 	"Everywhere" operations
+		// ------------------------------------------------
+
+
+		// ------------------------------------------------
+		// 	[ 2.5 ] 	Complex operations
+		// ------------------------------------------------
+
+
+		// ------------------------------------------------
+		// 	[ 2.6 ] 	Coloring and display
+		// ------------------------------------------------
+
+
 
 
 # ChangeDisplay.js
@@ -280,69 +342,4 @@
 	//		Same as ImportExport.js [ 2.0 ]
 	//
 	// ################################################
-
-
-
-
-# Tiling.js
-
-	// ################################################
-	//
-	// 	[ 1.0 ] 	Representation of any Tile
-	//
-	//		The tile contains a list of its neighbors,
-	//		all tiles are included in a Tiling.			
-	//		See [ 2.0 ]
-	//
-	// ################################################
-	// ################################################
-	//
-	// 	[ 2.0 ] 	Representation of any Tiling
-	//			
-	//		This class contains maily a list of
-	//		Tiles, which themselves contains 
-	//		references to their neighbors.
-	//
-	//		This class also contains the THREE.js
-	//		Object displayed in the app.
-	//
-	// ################################################
-
-		// ------------------------------------------------
-		// 	[ 2.1 ] 	The class takes in lists
-		//				of numbers, which are packed
-		//				3 by 3 to create the points
-		//				of the figure and their colors.
-		//				
-		//		Things could be improved a bit here,
-		//		colormap should be optional, WireFrame
-		//		should be constructed and not given.
-		//				
-		// ------------------------------------------------
-
-
-		// ------------------------------------------------
-		// 	[ 2.2 ] 	Apply one sandpile step
-		// ------------------------------------------------
-
-
-		// ------------------------------------------------
-		// 	[ 2.3 ] 	Basic operation functions
-		// ------------------------------------------------
-
-
-		// ------------------------------------------------
-		// 	[ 2.4 ] 	"Everywhere" operations
-		// ------------------------------------------------
-
-
-		// ------------------------------------------------
-		// 	[ 2.5 ] 	Complex operations
-		// ------------------------------------------------
-
-
-		// ------------------------------------------------
-		// 	[ 2.6 ] 	Coloring and display
-		// ------------------------------------------------
-
 
