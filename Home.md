@@ -12,8 +12,13 @@ Feel free to contact us for any additional information.
 # Gallery
 
 Here are a few examples of execution.
+### Zoomed in Hexagonal Tiling
+![Sandpile-3](https://imgur.com/jJqKjxw.png)
+### Zommed in Penrose Sun
+![Sandpile-5](https://imgur.com/0J2X36J.png)
+### Square 120x120 Identity
 ![Sandpile-1](https://imgur.com/DOGTnr6.png)
-![Sandpile-2](imgur.com/9U3mnMe.png)
-![Sandpile-3](imgur.com/jJqKjxw.png)
-![Sandpile-4](imgur.com/yw05qO8.png)
-![Sandpile-5](imgur.com/0J2X36J.png)
+### Quarter of a square Max_stable + 1 everywhere
+![Sandpile-2](https://imgur.com/9U3mnMe.png)
+### Hexagonal Max_stable + 2 everywhere
+![Sandpile-4](https://imgur.com/yw05qO8.png)
