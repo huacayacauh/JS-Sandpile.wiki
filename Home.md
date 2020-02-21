@@ -17,8 +17,8 @@ Here are a few examples of execution.
 ### Zommed in Penrose Sun
 ![Sandpile-5](https://imgur.com/0J2X36J.png)
 ### Square 120x120 Identity
-![Sandpile-1](https://imgur.com/DOGTnr6.png)
-### Quarter of a square Max_stable + 1 everywhere
 ![Sandpile-2](https://imgur.com/9U3mnMe.png)
+### Quarter of a square Max_stable + 1 everywhere
+![Sandpile-1](https://imgur.com/DOGTnr6.png)
 ### Hexagonal Max_stable + 2 everywhere
 ![Sandpile-4](https://imgur.com/yw05qO8.png)
