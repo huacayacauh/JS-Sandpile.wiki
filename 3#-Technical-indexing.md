@@ -1,8 +1,8 @@
-**All files except Tiling Presets currently contains indexed parts, in order to simplify code navigation. **
+**All files except Tiling Presets currently contains indexed parts, in order to simplify code navigation.**
 
 **This part of the wiki is generated through a (rather ugly) python script and compiles all descriptions and references of indexed parts.**
 
-app.js
+# app.js
 
 	// ################################################
 	//
@@ -153,7 +153,7 @@ app.js
 
 
 
-ChangeDisplay.js
+# ChangeDisplay.js
 
 	// ################################################
 	//
@@ -203,7 +203,7 @@ ChangeDisplay.js
 
 
 
-Harmonics.js
+# Harmonics.js
 
 	// ################################################
 	//
@@ -214,7 +214,7 @@ Harmonics.js
 
 
 
-ImportExport.js
+# ImportExport.js
 
 	// ################################################
 	//
@@ -230,7 +230,7 @@ ImportExport.js
 
 
 
-Roundness.js
+# Roundness.js
 
 	// ################################################
 	//
@@ -265,7 +265,7 @@ Roundness.js
 
 
 
-Stats.js
+# Stats.js
 
 	// ################################################
 	//
@@ -284,7 +284,7 @@ Stats.js
 
 
 
-Tiling.js
+# Tiling.js
 
 	// ################################################
 	//
@@ -344,8 +344,5 @@ Tiling.js
 		// ------------------------------------------------
 		// 	[ 2.6 ] 	Coloring and display
 		// ------------------------------------------------
-
-
-
 
 
