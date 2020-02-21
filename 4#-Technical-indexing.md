@@ -2,6 +2,8 @@
 
 **This part of the wiki is generated through a (rather ugly) python script and compiles all descriptions and references of indexed parts. It is strongly advised to search anything here before diving into the code.**
 
+**Once you find the section you are interested in, simply open the corresponding file and perform a search in the file for the section index.**
+
 # app.js
 
 	// ################################################
