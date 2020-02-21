@@ -12,8 +12,8 @@ Feel free to contact us for any additional information.
 # Gallery
 
 Here are a few examples of execution.
-![Sandpile-1](//imgur.com/DOGTnr6)
-![Sandpile-2](//imgur.com/9U3mnMe)
-![Sandpile-3](//imgur.com/jJqKjxw)
-![Sandpile-4](//imgur.com/yw05qO8)
-![Sandpile-5](//imgur.com/0J2X36J)
+![Sandpile-1](imgur.com/DOGTnr6)
+![Sandpile-2](imgur.com/9U3mnMe)
+![Sandpile-3](imgur.com/jJqKjxw)
+![Sandpile-4](imgur.com/yw05qO8)
+![Sandpile-5](imgur.com/0J2X36J)
