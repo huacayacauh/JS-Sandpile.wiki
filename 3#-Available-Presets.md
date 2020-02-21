@@ -8,8 +8,8 @@
 *  Penrose HD ( Half-Dart ) - iterative division of a triangle
 *  Penrose Sun ( Kite-Dart )
 *  Penrose Star ( Kite-Dart )
-*  Penrose HK Rhombus
-*  Penrose HD Rhombus
+*  Penrose HK Rhombus - iterative division of a triangle
+*  Penrose HD Rhombus - iterative division of a triangle
 *  Penrose Sun Rhombus
 *  Penrose Star Rhombus
 
