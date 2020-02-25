@@ -6,9 +6,9 @@ They all are mutually independant, each one adding either a feature or a Tiling 
 # Creating a new Tiling Preset
 
 Each Preset is first created by adding an option in the Sandpiles.html preset selection dropdown, as follows :
-`<-- Other Presets !-->
+<-- Other Presets !-->
 <option value="myPreset"> Preset Name </option>
-<-- Other Presets !-->`
+<-- Other Presets !-->
 Tiling.sqTiling = function(cmap, {width, height}={}){
 	// Creates a Tiling corresponding to a square Tiling of dimensions width, height
 	
