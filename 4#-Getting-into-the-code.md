@@ -54,17 +54,17 @@ Once the code is done for one Tile, the Tiling is made from just a list of Tiles
 
 Here, _Tiling parameters_ consists of one or more of the four parameters _height_, _width_, _size_, _iterations_.
 
-These parameters are optionnal and are written in the function as {_parameter1_, _parameter2_ = {}.
+These parameters are optionnal and are written in the function as {_parameter1_, _parameter2_} = {}.
 
 Again as an example for a square Tiling, here is what this function could look like :
 
 > function **myTiling**({width, height}={}){
 ```
-var tils = [];
+var tiles = [];
 
-for(var j = 0; j < width; j++){
-  for(var i = 0; i < height; i++){
-    tils.push(Tile.squareTile(j, i));
+for(var i = 0; i < width; i++){
+  for(var j = 0; j < height; j++){
+    tiles.push(myTile(i, j));
   }	
 }
 
