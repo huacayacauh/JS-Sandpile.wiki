@@ -24,7 +24,7 @@ The Tile is best defined with a function, taking as an input useful arguments to
 
 > function **myTile**(_any parameters_)
 
-This function should build the Tile's ``id``, ``neighbors``, ``bounds``, and ``lim``, based on its parameters.
+This function should build the Tile's ``id``, ``neighbors``, ``bounds``, and ``lim``, based on its parameters, and return a ``Tile`` object.
 
 As an example for a square Tiling, here is what this function could look like :
 
@@ -48,7 +48,7 @@ return new Tile(id, neighbors, bounds, 4);
 ```
 
 ### Making the Tiling
-Once the code is done for one Tile, the Tiling is made from just a list of Tiles. By passing the desired parameters to **myTile**, we are able to build the tiles in any way we like.
+Once the code is done for one Tile, the Tiling is made from just a list of Tiles. By passing the desired parameters to **myTile**, we are able to build the tiles in any way we like, and return a ``Tiling`` object.
 
 > function **myTiling**(_Tiling parameters_)
 
@@ -68,7 +68,7 @@ for(var i = 0; i < width; i++){
   }	
 }
 
-return new Tiling(tils);
+return new Tiling(tiles);
 ```
 
 ## Edit Sandpiles.html
