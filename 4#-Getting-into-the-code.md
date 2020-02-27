@@ -1,6 +1,7 @@
 # Structure
 
 All files in /Features and /TilingPresets rely exclusively on App.JS and Tiling.JS.
+
 They all are mutually independant, each one adding either a feature or a Tiling Preset.
 
 # Objects
@@ -8,7 +9,7 @@ They all are mutually independant, each one adding either a feature or a Tiling 
 A ``Tile`` contains:  
 * an ``id`` (expected to be unique) which can be anything (lists may be convenient),
 * a list of its ``ǹeighors``'s ``id``s,
-* a list of points of the form ``[x1,y1,x2,y2,...,xk,yk]`` defining its ``bounds``,
+* a list of points of the form ``[x1,y1,x2,y2,...,xk,yk]`` defining the vertices of the polygon to be drawn,
 * its stability threshold ``lim`` (it will topple when ``sand >= lim``).
 
 A ``Tiling`` is simply a list of ``Tile``s.
