@@ -19,9 +19,13 @@ Each Preset is first created by adding an option in the Sandpiles.html preset se
 
 > <-- Other Presets !-->
 
-> \<option value="myPreset"> Preset Name \</option>
+> \<option value="**myPreset**"> Preset Name \</option>
 
 > <-- Other Presets !-->
+
+Once this is done, create a .JS file which will contain the new Preset. Include it at the end of Sandpiles.html :
+
+> \<script src="./js/TilingPresets/**myScript**.js"></script>
 
 
 Tiling.sqTiling = function(cmap, {width, height}={}){
