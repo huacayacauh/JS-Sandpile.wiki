@@ -51,7 +51,7 @@ return new Tile(id, neighbors, bounds, 4);
 ### Making the Tiling
 Once the code is done for one Tile, the Tiling is made from just a list of Tiles. By passing the desired parameters to **myTile**, we are able to build the tiles in any way we like, and return a ``Tiling`` object.
 
-> function **myTiling**(_Tiling parameters_)
+> Tiling.**myTiling** = function(_Tiling parameters_)
 
 Here, _Tiling parameters_ consists of one or more of the four parameters _height_, _width_, _size_, _iterations_.
 
@@ -59,7 +59,7 @@ These parameters are optionnal and are written in the function as {_parameter1_,
 
 Again as an example for a square Tiling, here is what this function could look like :
 
-> function **myTiling**({width, height}={}){
+> Tiling.**myTiling** = function({width, height}={}){
 ```
 var tiles = [];
 
