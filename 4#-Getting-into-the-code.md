@@ -29,6 +29,7 @@ This function should build the Tile's ``id``, ``neighbors`` list, ``bounds`` lis
 As an example for a square Tiling, here is what this function could look like :
 
 > function **myTile**(x, y){
+
 ``
 	var id = [x, y];
 	
