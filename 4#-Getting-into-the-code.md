@@ -24,7 +24,7 @@ The Tile is best defined with a function, taking as an input useful arguments to
 
 > function **myTile**(_any parameters_)
 
-This function should build the Tile's ``id``, ``neighbors`` list, ``bounds`` list and ``lim``, based on its parameters.
+This function should build the Tile's ``id``, ``neighbors``, ``bounds``, and ``lim``, based on its parameters.
 
 As an example for a square Tiling, here is what this function could look like :
 
