@@ -29,6 +29,7 @@ This function should build the Tile's ``id``, ``neighbors`` list, ``bounds`` lis
 As an example for a square Tiling, here is what this function could look like :
 
 ``
+
 function **myTile**(x, y){
 	// Creates the Tile in position x, y of a square Tiling
 
@@ -49,6 +50,7 @@ function **myTile**(x, y){
 				
 	return new Tile(id, neighbors, bounds, 4);
 }
+
 ``
 
 ### Making the Tiling
