@@ -2,7 +2,10 @@
 
 All files in /Features and /TilingPresets rely exclusively on App.JS and Tiling.JS.
 
-They all are mutually independant, each one adding either a feature or a Tiling Preset.
+App.JS relies on Tiling.JS and /Features/ChangeDisplay.JS.
+
+Apart from that, all files are mutually independant, each one adding either a feature or a Tiling Preset.
+
 
 # Objects
 
