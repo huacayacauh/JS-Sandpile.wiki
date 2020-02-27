@@ -28,26 +28,33 @@ This function should build the Tile's ``id``, ``neighbors`` list, ``bounds`` lis
 
 As an example for a square Tiling, here is what this function could look like :
 
-`function **myTile**(x, y){`
-	`// Creates the Tile in position x, y of a square Tiling`
+> function **myTile**(x, y){
+``
+	// Creates the Tile in position x, y of a square Tiling
 
-	`var id = [x, y];`
+	var id = [x, y];
 	
-	`var neighbors = [];`
+	var neighbors = [];
 	
-	`neighbors.push([x-1, y]);`
-	`neighbors.push([x+1, y]);`
-	`neighbors.push([x, y-1]);`
-	`neighbors.push([x, y+1]);`
+	/*if(x > 0) neighbors.push([x-1, y]);
+	if(x < xMax-1) neighbors.push([x+1, y]);
+	if(y > 0) neighbors.push([x, y-1]);
+	if(y < yMax-1) neighbors.push([x, y+1]);*/
 	
-	`var bounds = [];`
-	`bounds.push(x, y);`
-	`bounds.push(x+1, y);`
-	`bounds.push(x+1, y+1);`
-	`bounds.push(x, y+1);`
+	neighbors.push([x-1, y]);
+	neighbors.push([x+1, y]);
+	neighbors.push([x, y-1]);
+	neighbors.push([x, y+1]);
+	
+	var bounds = [];
+	bounds.push(x, y);
+	bounds.push(x+1, y);
+	bounds.push(x+1, y+1);
+	bounds.push(x, y+1);
 				
-	`return new Tile(id, neighbors, bounds, 4);`
-`}`
+	return new Tile(id, neighbors, bounds, 4);
+}
+``
 
 ### Making the Tiling
 
