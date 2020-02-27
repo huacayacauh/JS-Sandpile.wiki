@@ -28,7 +28,7 @@ This function should build the Tile's ``id``, ``neighbors`` list, ``bounds`` lis
 
 As an example for a square Tiling, here is what this function could look like :
 
-> function **myTile**(x, y){
+> function **myTile**(x, y)
 
 ```var id = [x, y];
 
@@ -45,8 +45,7 @@ bounds.push(x+1, y);
 bounds.push(x+1, y+1);
 bounds.push(x, y+1);
 		
-return new Tile(id, neighbors, bounds, 4);
-}```
+return new Tile(id, neighbors, bounds, 4);```
 
 
 ### Making the Tiling
