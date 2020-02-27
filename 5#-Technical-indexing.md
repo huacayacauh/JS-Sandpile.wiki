@@ -90,24 +90,24 @@
 
 
 		// ------------------------------------------------
-		// 	[ 4.1 ] 	Either play, or pause
+		// 	[ 4.2 ] 	Either play, or pause
 		// ------------------------------------------------
 
 
 		// ------------------------------------------------
-		// 	[ 4.2 ] 	Shift hue of selected tile
+		// 	[ 4.3 ] 	Shift hue of selected tile
 		//			
 		//			Called by a routine.
 		// ------------------------------------------------
 
 
 		// ------------------------------------------------
-		// 	[ 4.3 ] 	Display border of tiles.
+		// 	[ 4.4 ] 	Display border of tiles.
 		// ------------------------------------------------
 
 
 		// ------------------------------------------------
-		// 	[ 4.4 ] 	Draws currentTiling on
+		// 	[ 4.5 ] 	Draws currentTiling on
 		//				the THREE.js Canvas.
 		//
 		//		App.js [ 1.0 ]
@@ -136,7 +136,6 @@
 		// 	[ 5.3 ] 	Locally saves tiling
 		// ------------------------------------------------
 
-
 	// ################################################
 	//
 	// 	[ 6.0 ]		Mouse Click
@@ -144,6 +143,7 @@
 	//		See Tiling 
 	//
 	// ################################################
+
 
 
 # Tiling.js
@@ -166,20 +166,21 @@
 	//		references to their neighbors.
 	//
 	//		This class also contains the THREE.js
-	//		Object displayed in the app.
+	//		Objects displayed in the app.
 	//
 	// ################################################
 
 		// ------------------------------------------------
-		// 	[ 2.1 ] 	The class takes in lists
-		//				of numbers, which are packed
-		//				3 by 3 to create the points
-		//				of the figure and their colors.
+		// 	[ 2.1 ] 	The Tiling object takes in
+		//				just a list of Tile, and proceed
+		//				to translate it into a more
+		//				computable efficient representation
+		//				with arrays instead of dict.
 		//				
-		//		Things could be improved a bit here,
-		//		colormap should be optional, WireFrame
-		//		should be constructed and not given.
-		//				
+		//	It builds the THREE.js object representing
+		//	the Tiling, and the THREE.js object representing
+		//	the limits of the Tiles (called the WireFrame).
+		//
 		// ------------------------------------------------
 
 
@@ -206,7 +207,6 @@
 		// ------------------------------------------------
 		// 	[ 2.6 ] 	Coloring and display
 		// ------------------------------------------------
-
 
 
 
@@ -337,4 +337,3 @@
 	//		Same as ImportExport.js [ 2.0 ]
 	//
 	// ################################################
-
