@@ -15,7 +15,7 @@ A ``Tiling`` is simply a list of ``Tile``s.
 
 # Creating a new Tiling Preset
 ## Create a .JS file
-First of all, we create a .JS file, **myScript**.JS containing the new Preset, and move it to /js/TilingPresets/ .
+First of all, we create a .JS file, **myScript**.js containing the new Preset, and move it to /js/TilingPresets/ .
 
 This file must include both the definition of a new Tile, if needed, and the definition of the Tiling.
 
@@ -29,7 +29,6 @@ This function should build the Tile's ``id``, ``neighbors`` list, ``bounds`` lis
 As an example for a square Tiling, here is what this function could look like :
 
 > function **myTile**(x, y)
-
 ```var id = [x, y];
 
 var neighbors = [];
@@ -48,34 +47,41 @@ bounds.push(x, y+1);
 return new Tile(id, neighbors, bounds, 4);
 ```
 
-
 ### Making the Tiling
+Once the code is done for one Tile, the Tiling is made from just a list of Tiles. By passing the desired parameters to **myTile**, we are able to build the tiles in any way we like.
+
+> function **myTiling**(_Tiling parameters_)
+
+Here, _Tiling parameters_ consists of one or more of the four parameters _height_, _width_, _size_, _iterations_.
+
+These parameters are optionnal and are written in the function as {_parameter1_, _parameter2_ = {}.
+
+Again as an example for a square Tiling, here is what this function could look like :
+
+> function **myTiling**({width, height}={}){
+```
+var tils = [];
+
+for(var j = 0; j < width; j++){
+  for(var i = 0; i < height; i++){
+    tils.push(Tile.squareTile(j, i));
+  }	
+}
+
+return new Tiling(tils);
+```
 
 ## Edit Sandpiles.html
-an option in the Sandpiles.html preset selection dropdown, as follows :
+Once the Tiling is done, the only part left is to add an option in the Sandpiles.html preset selection dropdown, as follows :
 
-> <-- Other Presets !-->
+> \<option value="**myTiling**"> Preset Name \</option>
 
-> \<option value="**myPreset**"> Preset Name \</option>
-
-> <-- Other Presets !-->
-
-Once this is done, create a .JS file which will contain the new Preset, and include it at the end of Sandpiles.html :
+**It is important that the value of this option and the name of the Tiling function matches exactly.**
+And of course, include **myScript**.js at the end of Sandpiles.html :
 
 > \<script src="./js/TilingPresets/**myScript**.js"></script>
 
+And done ! You should now see your preset appear when launching the app.
 
 
-Tiling.sqTiling = function(cmap, {width, height}={}){
-	// Creates a Tiling corresponding to a square Tiling of dimensions width, height
-	
-	var tils = [];
 
-	for(var j = 0; j < width; j++){
-		for(var i = 0; i < height; i++){
-			tils.push(Tile.squareTile(j, i));
-		}	
-	}
-
-	return new Tiling(tils);
-}
