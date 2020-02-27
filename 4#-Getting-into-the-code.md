@@ -1,6 +1,8 @@
 # Structure
 
-All files in /Features and /TilingPresets rely exclusively on App.JS and Tiling.JS.
+Sandpiles.html uses functions from all JS files, however if one JS file is missing, the corresponding buttons or features will produce an error but will not block the rest of the app.
+
+All JS files in /Features and /TilingPresets rely exclusively on App.JS and Tiling.JS.
 
 App.JS relies on Tiling.JS and /Features/ChangeDisplay.JS.
 
