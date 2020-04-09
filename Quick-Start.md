@@ -1,4 +1,4 @@
-Welcome to JS-Sandpile ! Once the application is installed, you can start simulating sandpiles.
+Welcome to JS-Sandpile ! Once the application is installed (see [Install](https://github.com/huacayacauh/JS-Sandpile/wiki#install)), you can start simulating sandpiles.
 
 The application is divided into 3 distinct parts :  
 * The Top bar, which controls the display pace and visualization options,
