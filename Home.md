@@ -6,8 +6,8 @@ Feel free to contact us for any additional information.
 
 # Install
 
-1. Clone
-2. Open ``Sandpiles.html``
+1. Clone.
+2. Open ``Sandpiles.html`` in a browser.
 
 # Gallery
 
