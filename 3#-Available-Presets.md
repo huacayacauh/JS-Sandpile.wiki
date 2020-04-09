@@ -1,20 +1,34 @@
-## Regular Tilings
+## Regular
 *  Square Tiling
 *  Hexagonal Tiling
 *  Triangular Tiling
 
-## Penrose Tilings
-*  Penrose HK ( Half-Kite ) - iterative division of a triangle
-*  Penrose HD ( Half-Dart ) - iterative division of a triangle
-*  Penrose Sun ( Kite-Dart )
-*  Penrose Star ( Kite-Dart )
-*  Penrose HK Rhombus - iterative division of a triangle
-*  Penrose HD Rhombus - iterative division of a triangle
-*  Penrose Sun Rhombus
-*  Penrose Star Rhombus
+## Penrose P2 (kite-dart)
+* Sun by [substitution](http://tilings.math.uni-bielefeld.de/substitution/penrose-kite-dart/)
+* Star by [substitution](http://tilings.math.uni-bielefeld.de/substitution/penrose-kite-dart/)
+* Half-kite by substitution (from Robinson triangles)
+* Half-dart by substitution (from Robinson triangles)
+* Sun by substitution (from Robinson triangles)
+* Star by substitution (from Robinson triangles)
+
+## Penrose P3 (rhomb)
+* Sun by [substitution](http://tilings.math.uni-bielefeld.de/substitution/penrose-rhomb/)
+* Star1 (with origins inside) by [substitution](http://tilings.math.uni-bielefeld.de/substitution/penrose-rhomb/)
+* Star2 (with origins outside) by [substitution](http://tilings.math.uni-bielefeld.de/substitution/penrose-rhomb/)
+* Half-kite by substitution (from Robinson triangles)
+* Half-dart by substitution (from Robinson triangles)
+* Sun by substitution (from Robinson triangles)
+* Star by substitution (from Robinson triangles)
+
+## Penrose P0 (Robinson triangles)
+* Half-kite by [substitution](http://tilings.math.uni-bielefeld.de/substitution/penrose-triangle-1/)
 
 ## Symmetry Free
-*  D2 Square ( quarter of a square )
+* D2 Square
+* D4 Square
 
-## Misc
-*  Square Moore ( each tile has adjacent + diagonal neighbors )
+## Miscellaneous
+* Square Moore (Square Tiling with Moore neighborhood)
+* Pythagorean
+* Truncated Square
+* Cairo Pentagonal
