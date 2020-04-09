@@ -1,29 +1,33 @@
 # Structure
 
-Sandpiles.html uses functions from all JS files, however if one JS file is missing, the corresponding buttons or features will produce an error but will not block the rest of the app.
+Sandpiles.html uses functions from all JS files (in ``js/`` folder), however if one JS file is missing, the corresponding buttons or features will produce an error but will not block the rest of the app.
 
-All JS files in /Features and /TilingPresets rely exclusively on App.JS and Tiling.JS.
+All JS files in ``Features/`` and ``TilingPresets/`` rely exclusively on ``App.js`` and ``Tiling.js``.
 
-App.JS relies on Tiling.JS and /Features/ChangeDisplay.JS.
+``App.js`` relies on ``Tiling.js`` and ``Features/ChangeDisplay.js``.
 
-Apart from that, all files are mutually independant, each one adding either a feature or a Tiling Preset.
+Apart from that, all files are mutually independent, each one adding either a Feature or a Tiling Preset.
 
 
-# Objects
+# Main Objects
 
 A ``Tile`` contains:  
-* an ``id`` (expected to be unique) which can be anything (lists may be convenient),
-* a list of its ``ǹeighors``'s ``id``s,
-* a list of points of the form ``[x1,y1,x2,y2,...,xk,yk]`` defining its ``bounds``, the vertices of the polygon to be drawn in the Canvas,
+* an ``id`` (expected to be unique) which can be anything (Arrays may be convenient),
+* an Array of its ``ǹeighors``'s ``id``s,
+* an Array of points of the form ``[x1,y1,x2,y2,...,xk,yk]`` defining its ``bounds``, the vertices of the polygon to be drawn in the Canvas,
 * its stability threshold ``lim`` (it will topple when ``sand >= lim``).
 
-A ``Tiling`` is simply a list of ``Tile``s.
+A ``Tiling`` is constructed from a list of ``Tile``s.
 
 # Creating a new Tiling Preset
-## Create a .JS file
-First of all, we create a .JS file, **myScript**.js containing the new Preset, and move it to /js/TilingPresets/ .
 
-This file must include both the definition of a new Tile, if needed, and the definition of the Tiling.
+## Create a new JS file
+
+First of all, create a file ``mypreset.js`` in ``TilingPresets/`` folder.
+
+This file must, at the end, have a function returning a new ``Tiling`` Object. It may be convenient to have a function to create a new ``Tile`` Object at some position, and then call it many times to create your ``Tiling`` Object. This is the idea explained below, and if you are interested in creating a tiling obtained by substitution, see our [Substitution API](TODO).
+
+toto
 
 ### Making the Tile
 The Tile is best defined with a function, taking as an input useful arguments to construct the Tiling, such as the position x,y of the tile for example, if you are building a square Tiling.
