@@ -16,9 +16,16 @@ The API will use ``id.push(...)``.
 **These identifiers must be unique.**
 
 How to use this API?  
-**TODO:** an outline with links
+1. TODO
+2. TODO  
+Maybe you want to read step 7 first?
 
 Note that _side effect_ means a function modifies directly the Objects it receives as argument.
+
+# 0. Toolbox
+
+* ``id2key(id)`` converts some ``Tile.id`` to something usable as a key in maps (_aka_ dictionaries, JS type ``Map``).  
+We will denote ``idkey`` the key version of a tile id.
 
 # 1. Base ``Tile`` Objects
 
@@ -71,3 +78,203 @@ User may use ``switch(tile.id[0]){...}`` to handle the different tile types.
 
 The substitution may create duplicated tiles, _i.e._ child tiles from two parent neighboring tiles, which (the child tiles) overlap completely. This is then handled at step 3.
 
+# 3. Duplicated tiles
+
+User provides information on duplicated tiles as ``mydupinfos``, an Array of ``DupInfo``.
+
+Indeed, it often happens that the substitution "déborde",
+and as a consequence neighboring parent tiles may create twice
+a same child tile.
+If your substitution is very nice and does not
+have this issue, then simply set ``mydupinfo=[];``.
+Otherwise init to ``[]`` and then ``mydupinfo.push(new Dupinfo(...));``
+for each potential duplicate case.
+
+``DupInfo`` is the data structure storing information about the potential
+duplicated children of a parent tile.  
+Its constructor ``new DupInfo(ptype,type,id,index,potype,oid)`` means the following:  
+if parent is ``ptype`` and parent``.neighbors[index]`` is ``potype``,
+then "``id`` child of parent" is a duplicate of
+"``oid`` child of parent``.neighbors[index]`` (both are ``type``).  
+E.g. ``duplicatedP2.push(new DupInfo('kite','dart','dart2',3,'kite','dart1'));`` means that if neighbor ``3`` of a parent ``kite`` is a also a ``kite``, then the child ``dart2`` of this parent is a duplicate of the child ``dart1`` of this neighbor (children are both of type ``dart``).
+
+A map of duplicated (child) tiles will be created for user to use at step 4:
+* ``idkey`` of duplicated -> ``id`` of original.
+
+The following method may be useful, ``isDup(newdup, pid, id, type)`` checks if child ``id`` of ``pid`` is a duplicated tile, with:
+* ``newdup`` the map of duplicated child tiles
+* ``pid`` the parent of ``id`` (Array)
+* ``id`` the child identifier (last part)
+* ``type`` the child tile type
+
+Step 5 will (automatically) handle the deletion of duplicated tiles and update ``Tile.neighbors`` when it contains duplicated tiles.
+
+# 4. Compute neighbors
+
+_(This part of the process may be a bit tedious for user...)_
+
+User creates a function ``myneighbors`` to fill (by side effect) ``neighbors`` of the new tiles.  
+input:
+* Array of parent ``Tile``
+* Map of parent ``Tile`` (``idkey`` -> ``Tile``) for convenient access
+* Array of child ``Tile`` (obtained from ``mysubstitution``)
+* Map of child ``Tile`` (``idkey`` -> ``Tile``) for convenient access
+* Map of duplicated child tiles (``idkey`` -> ``id`` of original)
+
+no output, just ``return;``.
+
+Child tiles' ``neighbors`` elements are computed locally based on the parent's neighbors,
+therefore it may be natural to iterate over the Array of parent tiles.
+**Non-local neighbors are (optionally) handled at step 6.**
+
+Recall: you may have used ``Tile.resetNeighbors()`` at step 2.
+
+Remark: no need to fill ``neighbors`` of duplicated tiles (see ``isDup`` from step 3).
+
+The cleaning of duplicated tiles at step 5 will update the
+``neighbors`` elements which are ``id`` of duplicated tiles.
+It means that you may set as neighbor some tiles which turn out to be duplicated,
+the replacement for the original tile will be handled automatically from ``mydupinfos``.
+
+Tip: maps may be useful to get the neighbor of a neighbor,
+do not forget to use ``id2key(id)`` (see step 0) when calling ``.has`` and ``.get`` methods.
+
+Some useful methods (made for this purpose):
+* ``setNeighbor(newtilesdict, pid, id, type, i, pnid, nid, ntype)`` modifies ``newtilesdict`` (map of child tiles) by setting child ``nid`` (of type ``ntype``) of parent ``pnid`` as neighbor of index ``i`` of child ``id`` (of type ``type``) of parent ``pid``, with:
+  * ``pid`` the parent id (Array)
+  * ``id`` the child id (last part)
+  * ``type`` the child type
+  * ``i`` the neighbors index (integer)
+  * ``pnid`` the neighbors parent id (Array)
+  * ``nid`` the neighbors id (last part)
+  * ``ntype`` the neighbors type  
+* ``setNeighborUndefined(newtilesdict, pid, id, type, i)`` same as above but set the neighbor as ``undefined``, meaning that there is no neighboring tile on this side.
+
+For example, neighbor ``0`` of the ``kite1`` child of a parent ``kite`` is set as follows:
+```
+function neighborsP2(tiles,tilesdict,newtiles,newtilesdict,newdup){
+  // iterate tiles and fill neighbors of newtiles
+  for(let tile of tiles) {
+    switch(tile.id[0]){
+      case 'kite':
+        //
+        // new kite 1
+        //
+        // neighbor 0
+        if(tile.neighbors[1] != undefined){
+          switch(tile.neighbors[1][0]){
+            case 'kite':
+              setNeighbor(newtilesdict,tile.id,'kite1','kite',0,tile.neighbors[1],'kite2','kite');
+              break;
+            case 'dart':
+              setNeighbor(newtilesdict,tile.id,'kite1','kite',0,tile.neighbors[1],'dart1','dart');
+          }
+        }
+        else{
+          setNeighborUndefined(newtilesdict,tile.id,'kite1','kite',0);
+        }
+        // neighbor 1
+        ...
+```
+# 5. Clean duplicates
+
+``clean`` removes duplicated tiles and updates neighbors, it will be called automatically by ``substitute`` at step 7 from the information provided at step 3.
+
+# 6. (optional) Non-local neighbors
+
+``findNeighbors`` checks if non-neighboring tiles have neighboring children,
+in time ``O(n log n)`` with ``n`` the number of ``undefined`` elements in ``neighbors``
+(hoping that JS ``Array.sort()`` implements [quicksort](https://en.wikipedia.org/wiki/Quicksort)).
+
+In order to use this option and trigger the call to ``findNeighbors``,
+user must provide a neighbor index to bounds indices correspondence, as ``myneighbors2bounds``:
+a ``Map`` associating to each tile ``type`` an Array of ``neighbors.length`` Arrays of four indices (these latter corresponding to ``bounds``). Element ``i`` of the Array is an Array of four indices ``[i_1,i_2,i_3,i_4]`` meaning that the tile side (segment) corresponding to``neighbors[i]`` is given by coordinates ``(bounds[i_1],bounds[i_2]) -- (bounds[i_3],bounds[i_4])``. E.g. ``'kite' -> [[0,1,2,3],[2,3,4,5],[4,5,6,7],[6,7,0,1]]`` is the default.
+
+The default neighbor index to bounds indices correspondence is that ``tile.neighbors[i]`` corresponds to
+segment ``(tile.bounds[2*i],tile.bounds[2*i+1]) -- (tile.bounds[2*i+2],tile.bounds[2*i+3])`` (with a modulo ``tile.bounds.length``).
+If this is not the case in user's implementation,
+then user provides its own correspondence for each tile type, as a map described above.
+In any case **it is expected that ``tile.bounds.length = 2*tile.neighbors.length``**.
+
+To use the default correspondence, for example:
+```
+var neighbors2boundsP2 = new Map();
+neighbors2boundsP2.set('kite',default_neighbors2bounds(4));
+neighbors2boundsP2.set('dart',default_neighbors2bounds(4));
+```
+
+Remark: this procedure of ``undefined`` neighbors matching takes into account rounding errors in coordinates computation,
+up to a distance between two points (expected to be identical) less than ``p_error=0.001`` (value when this wiki page is written).
+
+# 7. Calling the substitute method
+
+At this point the user (eventually!) writes its ``Tiling.mytiling`` function:
+1. define a base tiling
+2. call substitute
+3. return a Tiling
+
+``` 
+Tiling.mytiling = function({iterations}={}){
+  // 1.
+  var tiles = [];
+  ...
+  tiles.push(mytile1);
+  ...
+```
+Tip: use the base tiles from step 1 and ``myclone()`` method,
+do not forget to fill ``neighbors`` for tiles of the base tiling
+and set the boundary as ``undefined``.
+```
+  // 2.
+  tiles = substitute(...);
+```
+``substitute`` takes as input:
+* number of iterations (``iterations``)
+* Array of ``Tile`` (_aka_ base tiling)
+* scaling ``ratio`` of the substitution
+* ``mysubstitution`` (see step 2)
+* ``mydupinfos`` (see step 3)
+* ``myneighbors`` (see step 4)
+* (optional) whether to call ``findNeighbors`` (see step 6), one of:
+  * ``false``
+  * ``neighbors2bounds``
+
+```
+  // 3.
+  return new Tiling(tiles);
+}
+```
+ 
+How ``substitute`` works? See its fairly simple code at the bottom of ``SubstitutionAPI.js``
+
+Example definition of base tiling and call to ``substitute``:
+```
+Tiling.P2sunbysubst = function({iterations}={}){
+  var tiles = [];
+  // push base "sun" tiling
+  for(var i=0; i<5; i++){
+    // construct tiles
+    var mykite = kite.myclone();
+    mykite.id.push(i);
+    mykite.rotate(0,0,i*2*Math.PI/5);
+    // define neighbors with undefined on the boundary
+    mykite.neighbors.push(['kite',(i-1+5)%5]); // 0
+    mykite.neighbors.push(undefined); // 1
+    mykite.neighbors.push(undefined); // 2
+    mykite.neighbors.push(['kite',(i+1)%5]); // 3
+    tiles.push(mykite);
+  }
+  // call the substitution
+  tiles = substitute(
+    iterations,
+    tiles,
+    phi,
+    substitutionP2,
+    duplicatedP2,
+    neighborsP2,
+    neighbors2boundsP2
+  );
+  // construct tiling
+  return new Tiling(tiles);
+}
+```
