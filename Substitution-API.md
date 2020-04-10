@@ -62,12 +62,15 @@ Geometric point transformations provided by ``Utils/Geometry.js`` may be useful:
 User creates ``function mysubstitution(tile){...}`` implementing the tile to tiles substitution.
 
 input:
-* a Tile to be substituted
+* a parent Tile to be substituted
 
 output:
-* (Array of) Tile replacing the input tile
+* (Array of) children Tile replacing the input tile
 
 It will be called at each iteration as a ``flatMap`` to the current Array of ``Tile``.
+
+**It is very important that a unique element is pushed at the end of each child tile's ``id``**,
+identifying this child of the parent tile.
 
 The following methods may be useful:
 * ``Tile.myclone()`` to _clone_ the parent tile
@@ -82,7 +85,24 @@ Depending on how you initialize neighbors and code neighbors computation:
 Newtiles are supposed to be scaled (down) by ``1/ratio``
 with ``ratio`` the value passed to ``substitute`` at step 7.
 
-User may use ``switch(tile.id[0]){...}`` to handle the different tile types.
+Typically, after a ``switch(tile.id[0]){`` to handle the different parent tile types,
+we have something like:
+```
+case `kite`:
+  // kite -> 2 kites, 2 darts
+  var newtiles = []; // once, to store the child tiles
+  // first child tile
+  var newkite1 = tile.myclone();
+  newkite1.id.push('kite1');
+  newkite1.scale(tile.bounds[0],tile.bounds[1],1/phi);
+  newkite1.rotate(tile.bounds[0],tile.bounds[1],3*Math.PI/5);
+  newkite1.shift(tile.bounds[2]-tile.bounds[0],tile.bounds[3]-tile.bounds[1]);
+  newtiles.push(newkite1);
+  // second child tile
+  ...
+  return newtiles;
+  break;
+```
 
 The substitution may create duplicated tiles, _i.e._ child tiles from two parent neighboring tiles, which (the child tiles) overlap completely. This is then handled at step 3.
 
