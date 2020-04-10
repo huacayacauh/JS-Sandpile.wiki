@@ -119,7 +119,7 @@ Step 5 will (automatically) handle the deletion of duplicated tiles and update `
 
 # 4. Compute neighbors
 
-_(This part of the process may be a bit tedious for user...)_
+_(This part of the process may be a bit tedious for user, but its hard to set up general patterns working for any substitution...)_
 
 User creates a function ``myneighbors`` to fill (by side effect) ``neighbors`` of the new tiles.  
 input:
