@@ -1,6 +1,6 @@
 # Structure
 
-Sandpiles.html uses functions from all JS files (in ``js/`` folder), however if one JS file is missing, the corresponding buttons or features will produce an error but will not block the rest of the app.
+``Sandpiles.html`` uses functions from all JS files (in ``js/`` folder), however if one JS file is missing, the corresponding buttons or features will produce an error but will not block the rest of the app.
 
 All JS files in ``Features/`` and ``TilingPresets/`` rely exclusively on ``App.js`` and ``Tiling.js``.
 
@@ -18,6 +18,10 @@ A ``Tile`` contains:
 * its stability threshold ``lim`` (it will topple when ``sand >= lim``).
 
 A ``Tiling`` is constructed from an Array of ``Tile``.
+
+# Debug with mouse tile selection
+
+In _Mouse controls_ panel there is a ``Select`` option printing a ``Tile`` Object in the JS Console. Although ``id``s are recomputed when calling ``new Tiling(...)``, one may get useful debug information.
 
 # Creating a new Tiling Preset
 
