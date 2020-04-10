@@ -108,14 +108,16 @@ The substitution may create duplicated tiles, _i.e._ child tiles from two parent
 
 # 3. Duplicated tiles
 
-User provides information on duplicated tiles as ``mydupinfos``, an Array of ``DupInfo``.
+User provides information on duplicated tiles as ``mydupinfos`` an Array of ``DupInfo``,
+and as ``mydupinfosoriented`` an Array of ``DupInfoOriented``.
 
 Indeed, it often happens that the substitution "déborde",
 and as a consequence neighboring parent tiles may create twice
 a same child tile.
 If your substitution is very nice and does not
-have this issue, then simply set ``mydupinfo=[];``.
-Otherwise init to ``[]`` and then ``mydupinfo.push(new Dupinfo(...));``
+have this issue, then simply set ``mydupinfos=[];`` and ``mydupinfosoriented=[];``.
+Otherwise init to ``[]`` and then ``mydupinfos.push(new DupInfo(...));``
+or ``mydupinfosoriented.push(new DupInfoOriented(...));``
 for each potential duplicate case.
 
 ``DupInfo`` is the data structure storing information about the potential
@@ -126,10 +128,21 @@ then "``id`` child of parent" is a duplicate of
 "``oid`` child of parent``.neighbors[index]`` (both are ``type``).  
 E.g. ``duplicatedP2.push(new DupInfo('kite','dart','dart2',3,'kite','dart1'));`` means that if neighbor ``3`` of a parent ``kite`` is a also a ``kite``, then the child ``dart2`` of this parent is a duplicate of the child ``dart1`` of this neighbor (children are both of type ``dart``).
 
+If the identification of the duplicated tile also depends on the matching side of the neighboring tile
+(_i.e._ on its orientation), then use data structure
+``DupInfoOriented``.  
+Its constructor ``new DupInfoOriented(ptype,type,id,index,potype,oid,oindex)`` means the following:  
+if parent is ``ptype`` and parent``.neighbors[index]`` is ``potype``,
+and if furthermore the former is neighbor 'oindex' of the latter,
+then "``id`` child of parent" is a duplicate of
+"``oid`` child of parent``.neighbors[index]`` (both are ``type``).  
+E.g. this is required for [Ammann-Beenker substitution](http://tilings.math.uni-bielefeld.de/substitution/ammann-beenker/).  
+Note that user must (if it applies) handle by him·herself this orientation business at step 4.
+
 A map of duplicated (child) tiles will be created for user to use at step 4:
 * ``idkey`` of duplicated -> ``id`` of original.
 
-The following method may be useful, ``isDup(newdup, pid, id, type)`` checks if child ``id`` of ``pid`` is a duplicated tile, with:
+The method ``isDup(newdup, pid, id, type)`` may be useful at step 4, it checks if child ``id`` of ``pid`` is a duplicated tile, with:
 * ``newdup`` the map of duplicated child tiles
 * ``pid`` the parent of ``id`` (Array)
 * ``id`` the child identifier (last part)
@@ -262,6 +275,7 @@ and set the boundary as ``undefined``.
 * scaling ``ratio`` of the substitution
 * ``mysubstitution`` (see step 2)
 * ``mydupinfos`` (see step 3)
+* ``mydupinfosoriented`` (see step 3)
 * ``myneighbors`` (see step 4)
 * (optional) whether to call ``findNeighbors`` (see step 6), one of:
   * ``false``
@@ -273,7 +287,7 @@ and set the boundary as ``undefined``.
 }
 ```
  
-How ``substitute`` works? See its fairly simple code at the bottom of ``SubstitutionAPI.js``
+**What is ``substitute`` doing?** See its fairly simple code at the bottom of ``SubstitutionAPI.js``
 
 Example definition of base tiling and call to ``substitute``:
 ```
@@ -299,6 +313,7 @@ Tiling.P2sunbysubst = function({iterations}={}){
     phi,
     substitutionP2,
     duplicatedP2,
+    duplicatedP2oriented,
     neighborsP2,
     neighbors2boundsP2
   );
