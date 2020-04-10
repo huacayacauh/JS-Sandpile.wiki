@@ -19,13 +19,21 @@ The API will use ``id.push(...)``.
 
 ### How to use this API?  
 
-1. Create base tiles (global variables)
-2. Implement the tile to tile(s) substitution (called as a ``flatMap``)
-3. Provide information about duplicated tiles (via ``DupInfo``)
-4. Implement ``neighbors`` update in child tiles (discovered locally)
-5. Clean duplicated tiles (automatic)
-6. (optional) Provide a ``neighbors`` index to ``bounds`` indices correspondence (for neighbors discovered globally)
-7. Create base tiling and call ``substitute`` (requires steps 1-6)  
+1. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#0-toolbox)
+   Create base tiles (global variables)
+2. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#2-tile-substitution)
+   Implement the tile to tile(s) substitution (called as a ``flatMap``)
+3. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#3-duplicated-tiles)
+   Provide information about duplicated tiles (via ``DupInfo``)
+4. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#4-compute-neighbors)
+   Implement ``neighbors`` update in child tiles (discovered locally)
+5. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#5-clean-duplicates)
+   Clean duplicated tiles (automatic)
+6. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#6-optional-non-local-neighbors)
+   (optional) Provide a ``neighbors`` index to ``bounds`` indices correspondence (for neighbors discovered globally)
+7. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#7-calling-the-substitute-method)
+   Create base tiling and call ``substitute`` (requires steps 1-6)
+
 Maybe you want to read step 7 first? This is where your ``Tiling.mytiling`` function is implemented.
 
 Note that _side effect_ means a function modifies directly the Objects it receives as argument.
