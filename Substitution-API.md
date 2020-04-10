@@ -1,11 +1,13 @@
-# What?
+# General
+
+### What?
 
 ``TilingPresets/SubsitutionAPI.js`` can help users implement tilings obtained by substitution.  
 That's a [vast world](http://tilings.math.uni-bielefeld.de/substitution/)!
 
 Examples can be found in ``TilingPresets/PenroseP2Substitution.js`` and ``TilingPresets/PenroseP3Substitution.js``, which use this API to create respectively [Penrose P2 (kite-dart)](http://tilings.math.uni-bielefeld.de/substitution/penrose-kite-dart/) and [Penrose P3 (rhomb)](http://tilings.math.uni-bielefeld.de/substitution/penrose-rhomb/) tilings obtained by substitution.
 
-# General
+### Tile ``id``
 
 Tile ``id``s are Array of things (_e.g._ String) with:
 * element ``[0]`` is the tile type,
@@ -15,10 +17,16 @@ Tile ``id``s are Array of things (_e.g._ String) with:
 The API will use ``id.push(...)``.  
 **These identifiers must be unique.**
 
-How to use this API?  
-1. TODO
-2. TODO  
-Maybe you want to read step 7 first?
+### How to use this API?  
+
+1. Create base tiles (global variables)
+2. Implement the tile to tile(s) substitution (called as a ``flatMap``)
+3. Provide information about duplicated tiles (via ``DupInfo``)
+4. Implement ``neighbors`` update in child tiles (discovered locally)
+5. Clean duplicated tiles (automatic)
+6. (optional) Provide a ``neighbors`` index to ``bounds`` indices correspondence (for neighbors discovered globally)
+7. Create base tiling and call ``substitute`` (requires steps 1-6)  
+Maybe you want to read step 7 first? This is where your ``Tiling.mytiling`` function is implemented.
 
 Note that _side effect_ means a function modifies directly the Objects it receives as argument.
 
