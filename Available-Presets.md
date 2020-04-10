@@ -32,3 +32,8 @@
 * Pythagorean
 * Truncated Square
 * Cairo Pentagonal
+
+## Ideas for the future...
+
+* [List of Euclidean uniform tilings (wikipedia)](https://en.wikipedia.org/wiki/List_of_Euclidean_uniform_tilings)
+* [Euclidean tilings by convex regular polygons (wikipedia)](https://en.wikipedia.org/wiki/Euclidean_tilings_by_convex_regular_polygons)
