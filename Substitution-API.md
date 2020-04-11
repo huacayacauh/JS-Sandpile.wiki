@@ -19,19 +19,19 @@ The API will use ``id.push(...)``.
 
 ### How to use this API?  
 
-1. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#0-toolbox)
+1. [(_go_)](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#0-toolbox)
    Create base tiles (global variables)
-2. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#2-tile-substitution)
+2. [(_go_)](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#2-tile-substitution)
    Implement the tile to tile(s) substitution (called as a ``flatMap``)
-3. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#3-duplicated-tiles)
+3. [(_go_)](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#3-duplicated-tiles)
    Provide information about duplicated tiles (via ``DupInfo``)
-4. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#4-compute-neighbors)
+4. [(_go_)](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#4-compute-neighbors)
    Implement ``neighbors`` update in child tiles (discovered locally)
-5. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#5-clean-duplicates)
+5. [(_go_)](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#5-clean-duplicates)
    Clean duplicated tiles (automatic)
-6. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#6-optional-non-local-neighbors)
+6. [(_go_)](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#6-optional-non-local-neighbors)
    (optional) Provide a ``neighbors`` index to ``bounds`` indices correspondence (for neighbors discovered globally)
-7. [_goto_](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#7-calling-the-substitute-method)
+7. [(_go_)](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API#7-calling-the-substitute-method)
    Create base tiling and call ``substitute`` (requires steps 1-6)
 
 Maybe you want to read step 7 first? This is where your ``Tiling.mytiling`` function is implemented.
@@ -79,6 +79,7 @@ It will be called at each iteration as a ``flatMap`` to the current Array of ``T
 
 **It is very important that a unique element is pushed at the end of each child tile's ``id``**,
 identifying this child of the parent tile.
+User will also use these identifiers of children in steps 3 and 4.
 
 The following methods may be useful:
 * ``Tile.myclone()`` to _clone_ the parent tile
