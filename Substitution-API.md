@@ -289,17 +289,25 @@ and set the boundary as ``undefined``.
 * (optional) whether to call ``findNeighbors`` (see step 6), one of:
   * ``false``
   * ``neighbors2bounds``
-
+* (optional) an initial sand content for each tile type (based on ``id[0]``), one of:
+  * ``false``
+  * an exhaustive Map tile type -> number
 ```
   // 3.
   return new Tiling(tiles);
 }
 ```
+Be careful that to use the second option without using the first, the first must be set to ``false``.
+It's less error-prone to just set any option you don't want to use to ``false``.
  
 **What is ``substitute`` doing?** See its fairly simple code at the bottom of ``SubstitutionAPI.js``
 
 Example definition of base tiling and call to ``substitute``:
 ```
+decorateP2 = new Map();
+decorateP2.set('kite',0);
+decorateP2.set('dart',1);
+
 Tiling.P2sunbysubst = function({iterations}={}){
   var tiles = [];
   // push base "sun" tiling
@@ -324,7 +332,8 @@ Tiling.P2sunbysubst = function({iterations}={}){
     duplicatedP2,
     duplicatedP2oriented,
     neighborsP2,
-    neighbors2boundsP2
+    neighbors2boundsP2,
+    decorateP2
   );
   // construct tiling
   return new Tiling(tiles);
