@@ -233,7 +233,7 @@ function neighborsP2(tiles,tilesdict,newtiles,newtilesdict,newdup){
 # 6. (optional) Non-local neighbors
 
 ``findNeighbors`` checks if non-neighboring tiles have neighboring children,
-in time ``O(n log n)`` with ``n`` the number of ``undefined`` elements in ``neighbors``
+in time _O(n log n)_ with _n_ the number of ``undefined`` elements in ``neighbors``
 (hoping that JS ``Array.sort()`` implements [quicksort](https://en.wikipedia.org/wiki/Quicksort)).
 
 In order to use this option and trigger the call to ``findNeighbors``,
