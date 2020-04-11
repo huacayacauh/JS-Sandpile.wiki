@@ -260,7 +260,7 @@ up to a distance between two points (expected to be identical) less than ``p_err
 
 At this point the user (eventually!) writes its ``Tiling.mytiling`` function:
 1. define a base tiling
-2. call substitute
+2. call ``substitute``
 3. return a Tiling
 
 ```javascript
