@@ -273,7 +273,7 @@ Tiling.mytiling = function({iterations}={}){
 ```
 Tip: use the base tiles from step 1 and ``myclone()`` method,
 do not forget to fill ``neighbors`` for tiles of the base tiling
-and set the boundary as ``undefined``.
+and set the boundary as ``undefined`` (except for lazy user).
 ```javascript
   // 2.
   tiles = substitute(...);
@@ -305,7 +305,7 @@ It's less error-prone to just set any option you don't want to use to ``false``.
 
 Example definition of base tiling and call to ``substitute``:
 ```javascript
-decorateP2 = new Map();
+var decorateP2 = new Map();
 decorateP2.set('kite',0);
 decorateP2.set('dart',1);
 
