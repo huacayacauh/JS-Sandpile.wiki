@@ -13,7 +13,9 @@ Apart from that, all files are mutually independent, each one adding either a Fe
 
 A ``Tile`` contains:  
 * an ``id`` (expected to be unique) which can be anything (Arrays may be convenient),
-* an Array of its ``ǹeighors``' ``id``s,
+* an Array of its ``ǹeighors``' ``id`` and
+  ``undefined`` if there is no neighbor (for tiles on the border), note that
+  if ``neighbors[i]`` contains something not corresponding to a tile's ``id``, it will be considered as ``undefined`` by the ``Tiling`` constructor,
 * an Array of points of the form ``[x_1,y_1,x_2,y_2,...,x_k,y_k]`` defining its ``bounds``, _i.e._ the vertices of the polygon to be drawn in the Canvas,
 * its stability threshold ``lim`` (it will topple when ``sand >= lim``).
 
