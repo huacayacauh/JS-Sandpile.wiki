@@ -96,7 +96,7 @@ with ``ratio`` the value passed to ``substitute`` at step 7.
 
 Typically, after a ``switch(tile.id[0]){`` to handle the different parent tile types,
 we have something like:
-```
+```javascript
 case `kite`:
   // kite -> 2 kites, 2 darts
   var newtiles = []; // once, to store the child tiles
@@ -201,7 +201,7 @@ Some useful methods (made for this purpose):
 * ``setNeighborUndefined(newtilesdict, pid, id, type, i)`` same as above but set the neighbor as ``undefined``, meaning that there is no neighboring tile on this side.
 
 For example, neighbor ``0`` of the ``kite1`` child of a parent ``kite`` is set as follows:
-```
+```javascript
 function neighborsP2(tiles,tilesdict,newtiles,newtilesdict,newdup){
   // iterate tiles and fill neighbors of newtiles
   for(let tile of tiles) {
@@ -247,7 +247,7 @@ then user provides its own correspondence for each tile type, as a map described
 In any case **it is expected that ``tile.bounds.length = 2*tile.neighbors.length``**.
 
 To use the default correspondence, for example:
-```
+```javascript
 var neighbors2boundsP2 = new Map();
 neighbors2boundsP2.set('kite',default_neighbors2bounds(4));
 neighbors2boundsP2.set('dart',default_neighbors2bounds(4));
@@ -263,7 +263,7 @@ At this point the user (eventually!) writes its ``Tiling.mytiling`` function:
 2. call substitute
 3. return a Tiling
 
-``` 
+```javascript
 Tiling.mytiling = function({iterations}={}){
   // 1.
   var tiles = [];
@@ -274,7 +274,7 @@ Tiling.mytiling = function({iterations}={}){
 Tip: use the base tiles from step 1 and ``myclone()`` method,
 do not forget to fill ``neighbors`` for tiles of the base tiling
 and set the boundary as ``undefined``.
-```
+```javascript
   // 2.
   tiles = substitute(...);
 ```
@@ -292,18 +292,19 @@ and set the boundary as ``undefined``.
 * (optional) an initial sand content for each tile type (based on ``id[0]``), one of:
   * ``false``
   * an exhaustive Map tile type -> number
-```
+
+Be careful that to use the second option without using the first, the first must be set to ``false``.
+It's less error-prone to just set any option you don't want to use to ``false``.
+```javascript
   // 3.
   return new Tiling(tiles);
 }
 ```
-Be careful that to use the second option without using the first, the first must be set to ``false``.
-It's less error-prone to just set any option you don't want to use to ``false``.
  
 **What is ``substitute`` doing?** See its fairly simple code at the bottom of ``SubstitutionAPI.js``
 
 Example definition of base tiling and call to ``substitute``:
-```
+```javascript
 decorateP2 = new Map();
 decorateP2.set('kite',0);
 decorateP2.set('dart',1);
