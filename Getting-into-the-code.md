@@ -21,9 +21,11 @@ A ``Tile`` contains:
 
 A ``Tiling`` is constructed from an Array of ``Tile``.
 
-# Debug with mouse tile selection
+# Debug tips
 
 In _Mouse controls_ panel there is a ``Select`` option printing a ``Tile`` Object in the JS Console. Although ``id``s are recomputed when calling ``new Tiling(...)``, one may get useful debug information.
+
+It may also be convenient to set some tile ``.sand`` content to non-zero in order to identify it.
 
 # Creating a new Tiling Preset
 
