@@ -5,7 +5,9 @@
 ``TilingPresets/SubsitutionAPI.js`` can help users implement tilings obtained by substitution.  
 That's a [vast world](http://tilings.math.uni-bielefeld.de/substitution/)!
 
-Examples can be found in ``TilingPresets/PenroseP2Substitution.js`` and ``TilingPresets/PenroseP3Substitution.js``, which use this API to create respectively [Penrose P2 (kite-dart)](http://tilings.math.uni-bielefeld.de/substitution/penrose-kite-dart/) and [Penrose P3 (rhomb)](http://tilings.math.uni-bielefeld.de/substitution/penrose-rhomb/) tilings obtained by substitution.
+Examples can be found in ``TilingPresets/PenroseP2Substitution.js`` and ``TilingPresets/PenroseP3Substitution.js``, which use this API to generate respectively [Penrose P2 (kite-dart)](http://tilings.math.uni-bielefeld.de/substitution/penrose-kite-dart/) and [Penrose P3 (rhomb)](http://tilings.math.uni-bielefeld.de/substitution/penrose-rhomb/) tilings obtained by substitution.
+
+The overall procedure is expected to take **time _O(n)_** with _n_ the number of tiles in the generated tiling (assuming time _O(1)_ for Map access), apart from (optional) step 6 and (optional) lazy hack of step 3 (both take time _O(n log n)_).
 
 ### Tile ``id``
 
@@ -291,7 +293,7 @@ and set the boundary as ``undefined`` (except for lazy user).
   * ``neighbors2bounds``
 * (optional) an initial sand content for each tile type (based on ``id[0]``), one of:
   * ``false``
-  * an exhaustive Map tile type -> number
+  * an exhaustive Map tile ``type`` -> integer
 
 Be careful that to use the second option without using the first, the first must be set to ``false``.
 It's less error-prone to just set any option you don't want to use to ``false``.
