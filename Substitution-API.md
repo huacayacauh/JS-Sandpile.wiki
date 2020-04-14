@@ -290,7 +290,7 @@ and set the boundary as ``undefined`` (except for lazy user).
 * ``myneighbors`` (see step 4)
 * (optional) whether to call ``findNeighbors`` (see step 6), one of:
   * ``false``
-  * ``neighbors2bounds``
+  * ``myneighbors2bounds``
 * (optional) an initial sand content for each tile type (based on ``id[0]``), one of:
   * ``false``
   * an exhaustive Map tile ``type`` -> integer
