@@ -228,7 +228,7 @@ function neighborsP2(tiles,tilesdict,newtiles,newtilesdict,newdup){
         // neighbor 1
         ...
 ```
-# 5. Clean duplicates
+# 5. Clean duplicates (automatic)
 
 ``clean`` removes duplicated tiles and updates neighbors, it will be called automatically by ``substitute`` at step 7 from the information provided at step 3.
 
