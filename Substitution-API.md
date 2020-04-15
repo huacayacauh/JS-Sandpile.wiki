@@ -163,7 +163,19 @@ Step 5 will (automatically) handle the deletion of duplicated tiles and update `
 
 # 4. Compute neighbors
 
-_(This part of the process may be a bit tedious for user, but its hard to set up general patterns working for any substitution...)_
+It is **recommended** to number neighbors of each ``tile`` from ``0`` to ``tile.bounds.length/2-1`` following the order of ``tile.bounds``, _ie_ ``tile.neighbors[i]`` is along segment ``(tile.bounds[2*i],tile.bounds[2*i+1]) -- (tile.bounds[2*i+2],tile.bounds[2*i+3])`` (with a modulo ``tile.bounds.length``).
+
+> This part of the process may be a bit tedious/boring.
+> If user is lazy, then set ``myneighbors="I am lazy";``.  
+> Cost: _O(n log n)_ as ``findNeighbors`` which will do all the job (see step 6),
+> but with a bigger _n_ (number of tiles times number of neighbors per tile).  
+> Nevertheless, lazy user must **provide duplicated tiles information** (step 3),
+> and must also **provide a neighbors to bounds correspondence** (step 6),
+> in accordance one with the other regarding the neighbors ordering.  
+> User do not need to set ``neighbors`` for tiles of the base tiling (leave them as ``[]``),
+> because in lazy mode the call to ``substitute`` (step 7) will initialize it before calling ``findNeighbors``
+> (which will be called at each iteration so that duplicated tiles are removed).  
+> See ``BirdsBeesSubstitution.js`` for an example.
 
 User creates a function ``myneighbors`` to fill (by side effect) ``neighbors`` of the new tiles.  
 input:
@@ -237,6 +249,9 @@ function neighborsP2(tiles,tilesdict,newtiles,newtilesdict,newdup){
 ``findNeighbors`` checks if non-neighboring tiles have neighboring children,
 in time _O(n log n)_ with _n_ the number of ``undefined`` elements in ``neighbors``
 (hoping that JS ``Array.sort()`` implements [quicksort](https://en.wikipedia.org/wiki/Quicksort)).
+
+It happens for example in Penrose tilings, that tiles _far apart_ may have neighboring children,
+the purpose of this global neighbors finder
 
 In order to use this option and trigger the call to ``findNeighbors``,
 user must provide a neighbor index to bounds indices correspondence, as ``myneighbors2bounds``:
