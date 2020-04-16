@@ -28,6 +28,8 @@
 * D4 Square
 
 ## Miscellaneous
+* Ammann-Beenker by [substitution](http://tilings.math.uni-bielefeld.de/substitution/ammann-beenker/)
+* Birds and Bees by [substitution](http://tilings.math.uni-bielefeld.de/substitution/birds-and-bees/)
 * Square Moore (Square Tiling with Moore neighborhood)
 * Pythagorean
 * Truncated Square
