@@ -165,7 +165,8 @@ Step 5 will (automatically) handle the deletion of duplicated tiles and update `
 
 It is **recommended** to number neighbors of each ``tile`` from ``0`` to ``tile.bounds.length/2-1`` following the order of ``tile.bounds``, _ie_ ``tile.neighbors[i]`` is along segment ``(tile.bounds[2*i],tile.bounds[2*i+1]) -- (tile.bounds[2*i+2],tile.bounds[2*i+3])`` (with a modulo ``tile.bounds.length``).
 
-> This part of the process may be a bit tedious/boring.
+> **Lazy?**  
+> This part of the process may be a bit tedious/boring.  
 > If user is lazy, then set ``myneighbors="I am lazy";``.  
 > Cost: _O(n log n)_ as ``findNeighbors`` which will do all the job (see step 6),
 > but with a bigger _n_ (number of tiles times number of neighbors per tile).  
