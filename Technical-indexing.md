@@ -21,24 +21,19 @@
 
 // 	[ 3.1 ] 	Apply one sandpile step
 //		Tiling.js [ 2.2 ] [ 2.6 ]
-// ------------------------------------------------
 
 // 	[ 3.2 ] 	Apply multiple steps and color
 //		Tiling.js [ 2.2 ] [ 2.6 ]
-// ------------------------------------------------
 
 // 	[ 3.3 ] 	Assign sandpile identity to
 //				the currentIdentity variable.
 //		Tiling.js [ 2.4 ] [ 2.5 ]
-// ------------------------------------------------
 
 // 	[ 3.4 ] 	Stabilize the current Tiling
 //		Tiling.js [ 2.5 ]
-// ------------------------------------------------
 
 // 	[ 3.5 ] 	Empty the Tiling
 //		Tiling.js [ 2.4 ]
-// ------------------------------------------------
 
 // 	[ 3.6 ] 	Adding, Subtracting and setting
 //				complex operations over the
@@ -48,7 +43,6 @@
 //
 //		Tiling.js [ 2.3 ] [ 2.4 ] [ 2.5 ]
 //
-// ------------------------------------------------
 
 // 	[ 4.0 ]		Tiling display controls
 //			
@@ -56,39 +50,31 @@
 //
 
 // 	[ 4.1 ] 	Main play function
-// ------------------------------------------------
 
 // 	[ 4.2 ] 	Either play, or pause
-// ------------------------------------------------
 
 // 	[ 4.3 ] 	Shift hue of selected tile
 //			
 //			Called by a routine.
-// ------------------------------------------------
 
 // 	[ 4.4 ] 	Display border of tiles.
-// ------------------------------------------------
 
 // 	[ 4.5 ] 	Draws currentTiling on
 //				the THREE.js Canvas.
 //
 //		App.js [ 1.0 ]
-// ------------------------------------------------
 
 // 	[ 5.0 ]		Misc Functions
 //
 
 // 	[ 5.1 ] 	JS implementation of sleep
-// ------------------------------------------------
 
 // 	[ 5.2 ] 	Refresh the zoom according to
 //				the html element.
 //
 //			Called by a routine.
-// ------------------------------------------------
 
 // 	[ 5.3 ] 	Locally saves tiling
-// ------------------------------------------------
 
 // 	[ 6.0 ]		Mouse Click
 //			
@@ -221,7 +207,6 @@
 // 	[ 1.1 ] 	Display various measures
 //				of the current Tiling.
 //
-// ------------------------------------------------
 
 // 	[ 2.0 ] 	Stats file download
 //
@@ -413,3 +398,9 @@
 //       return the new coordinates for point A
 //       caution: a positive = counterclockwise
 //                a negative = clockwise
+
+
+# jquery.min
+
+
+
