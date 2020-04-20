@@ -29,7 +29,7 @@ It may also be convenient to set some tile ``.sand`` content to non-zero in orde
 
 # Creating a new Tiling Preset
 
-## 1. Create a file ``mytilingscript.js`` in ``TilingPresets/`` folder
+## 1. Create a file ``mytilingscript.js`` in ``TilingPresets/``
 
 This file must, at the end, have a function returning a new ``Tiling`` Object.
 It may be convenient to have a function to create a new ``Tile`` Object at some position, and then call it many times to create your ``Tiling`` Object.
