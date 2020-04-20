@@ -297,10 +297,6 @@
 ### [4] fill neighbors informations in P2 newtiles (by side effect)
 > 
 
-###setNeighborMaybeDup(newtilesdict,tile.id,'kite2','kite',3,tile.neighbors[2],'dart2','dart',newdup);
-
-###setNeighborMaybeDup(newtilesdict,tile.id,'dart1','dart',0,tile.neighbors[0],'dart1','dart',newdup);
-
 ### [6] use default neighbors2bounds
 >  
 
@@ -626,3 +622,5 @@
 >        return the new coordinates for point A
 >        caution: a positive = counterclockwise
 >                 a negative = clockwise
+
+
