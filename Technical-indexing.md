@@ -1,3 +1,9 @@
+# Syntax
+
+Any comment not preceded by a character, that contains any amount of spaces followed by [digit] or [digit.digit].
+Regex :
+`(?!\w+)\s*//(?!\w+)(\s*\[.*\d+\.\d+.*\].*|.*\[.*\d+.*\].*)`
+
 # app
 ### 	[ 1.0 ] 	Main class of the application
 > 			
