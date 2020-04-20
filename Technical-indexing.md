@@ -143,12 +143,11 @@
 ### 	[ 1.0 ] 	Representation of any Tile
 
 
+> The tile contains a list of its neighbors,
 
-		The tile contains a list of its neighbors,
+> all tiles are included in a Tiling.			
 
-		all tiles are included in a Tiling.			
-
-		See [ 2.0 ]
+> See [ 2.0 ]
 
 
 
