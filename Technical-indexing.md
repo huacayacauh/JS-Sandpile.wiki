@@ -2,7 +2,7 @@
 
 Any comment not preceded by a character, that contains any amount of spaces followed by [digit] or [digit.digit].
 Regex :
-`(?!\w+)\s*//(?!\w+)(\s*\[.*\d+\.\d+.*\].*|.*\[.*\d+.*\].*)`
+`(?!\w+)\s*//(?!\s*\w)(\s*\[.*\d+\.\d+.*\].*|.*\[.*\d+.*\].*)`
 
 # app
 ### 	[ 1.0 ] 	Main class of the application
@@ -275,16 +275,6 @@ Regex :
 
 ### [7.1] construct "Birds and Bees 1 by subst" tiling by substitution
 >  
-
-
-# PenroseP0
-### at least point one of [2] inside [1]
-
-### Hypothesis : tile.bounds is a golden triangle [1:1:phi], 0 is left basis
-
-### Hypothesis : tile.bounds is a golden triangle [1:phi:phi], 0 is left basis
-
-### Hypothesis : tile.bounds is a golden triangle [1:phi:phi], 0 is left basis
 
 
 # PenroseP2Substitution
@@ -628,5 +618,7 @@ Regex :
 >        return the new coordinates for point A
 >        caution: a positive = counterclockwise
 >                 a negative = clockwise
+
+
 
 
