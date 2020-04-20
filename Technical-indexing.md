@@ -3,7 +3,20 @@
 ### 	[ 1.0 ] 	Main class of the application
 
 			
+`Creates the THREE.js canvas containing`
+`the interesting part of the app.`
+
+`Creates the THREE.js canvas containing`
+
+`the interesting part of the app.`
+
+
 > Creates the THREE.js canvas containing
+> the interesting part of the app.
+
+
+> Creates the THREE.js canvas containing
+
 > the interesting part of the app.
 
 
