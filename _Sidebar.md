@@ -8,4 +8,5 @@ Code
 * [Getting into the code](Getting-into-the-code)
 * [Create a Tiling Preset](Create-a-Tiling-Preset)
 * [Substitution API](Substitution-API)
+* [Cut and project](Cut-and-project)
 * [Tech. indexing](Technical-indexing)
