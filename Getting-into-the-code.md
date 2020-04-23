@@ -1,6 +1,8 @@
 # Main Architeture
 
-**TODO: improve this.**
+```diff
+! TODO: improve this section.
+```
 
 ``Sandpiles.html`` uses functions from all JS files (in ``js/`` folder), however if one JS file is missing, the corresponding buttons or features will produce an error but will not block the rest of the app.
 
