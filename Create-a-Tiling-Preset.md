@@ -2,7 +2,10 @@
 
 This file must, at the end, have a function returning a new ``Tiling`` Object.
 It may be convenient to have a function to create a new ``Tile`` Object at some position, and then call it many times to create your ``Tiling`` Object.
-This is the idea explained below, and if you are interested in creating a tiling obtained by substitution, see our [Substitution API](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API).
+
+> This is the idea explained below, and if you are interested in creating a tiling obtained by substitution,
+> see our [Substitution API](https://github.com/huacayacauh/JS-Sandpile/wiki/Substitution-API).
+> We also implement some tilings by [Cut and project](https://github.com/huacayacauh/JS-Sandpile/wiki/Cut-and-project).
 
 #### Making the Tiles
 
