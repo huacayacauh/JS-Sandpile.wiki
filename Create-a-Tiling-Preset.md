@@ -1,3 +1,7 @@
+You may first have a look at:
+* [the description of ``Tile`` and ``Tiling`` Objects](https://github.com/huacayacauh/JS-Sandpile/wiki/Getting-into-the-code#main-objects)
+* [debug tips](https://github.com/huacayacauh/JS-Sandpile/wiki/Getting-into-the-code#debug-tips)
+
 ## 1. Create a file ``mytilingscript.js`` in ``TilingPresets/``
 
 This file must, at the end, have a function returning a new ``Tiling`` Object.
