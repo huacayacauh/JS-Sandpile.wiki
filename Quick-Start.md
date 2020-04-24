@@ -1,4 +1,7 @@
-Welcome to JS-Sandpile ! Once the application is installed (see [Install](https://github.com/huacayacauh/JS-Sandpile/wiki#install)), you can start simulating sandpiles.
+Welcome to JS-Sandpile ! You can either:
+* play with it online at [https://huacayacauh.github.io/JS-Sandpile/](https://huacayacauh.github.io/JS-Sandpile/), or
+* [Install](https://github.com/huacayacauh/JS-Sandpile/wiki#local-install) it locally on your machine,
+then start simulating sandpiles.
 
 The application is divided into 3 distinct parts :  
 * The _Top bar_, which controls the display pace and visualization options,
