@@ -358,3 +358,7 @@ Tiling.P2sunbysubst = function({iterations}={}){
   return new Tiling(tiles);
 }
 ```
+
+***
+
+**Do not forget to** [include your new tiling preset in ``JS-Sandpile.html``](https://github.com/huacayacauh/JS-Sandpile/wiki/Create-a-Tiling-Preset#2-edit-js-sandpilehtml).
