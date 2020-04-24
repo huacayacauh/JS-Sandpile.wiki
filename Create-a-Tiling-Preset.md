@@ -1,6 +1,6 @@
-You may first have a look at:
-* [the description of ``Tile`` and ``Tiling`` Objects](https://github.com/huacayacauh/JS-Sandpile/wiki/Getting-into-the-code#main-objects)
-* [debug tips](https://github.com/huacayacauh/JS-Sandpile/wiki/Getting-into-the-code#debug-tips)
+You may also have a look at:
+* [``Tile`` and ``Tiling`` Objects](https://github.com/huacayacauh/JS-Sandpile/wiki/Getting-into-the-code#main-objects)
+* [Debug tips](https://github.com/huacayacauh/JS-Sandpile/wiki/Getting-into-the-code#debug-tips)
 
 ## 1. Create a file ``mytilingscript.js`` in ``TilingPresets/``
 
@@ -64,7 +64,7 @@ Tiling.mytiling = function({width, height}={}){
   return new Tiling(tiles);
 ```
 
-## 2. Edit ``Sandpiles.html``
+## 2. Edit ``JS-Sandpile.html``
 
 Once the tiling generation JS file is done, you need to add an item to the ``Tiling selection`` menu:
 ```javascript
@@ -72,7 +72,7 @@ Once the tiling generation JS file is done, you need to add an item to the ``Til
 ```
 **caution: the value of this option and the name of the tiling function must match exactly.**
 
-And of course, include ``mytilingscript.js`` at the end of ``Sandpiles.html``:
+And of course, include ``mytilingscript.js`` at the end of ``JS-Sandpile.html``:
 ```javascript
 <script src="./js/TilingPresets/mytilingscript.js"></script>
 ```
