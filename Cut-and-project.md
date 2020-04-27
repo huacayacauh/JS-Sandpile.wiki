@@ -30,11 +30,10 @@ Returns _tiles information_ as an Array of elements ``[[i,j],[k1,k2,...,kn]]``
 with ``[i,j]`` the rhomb type and ``kl`` the index in the ``l``-th direction
 i.e., number of lines of type ``l`` before the intersection
 
-#### 3. Crop
+#### 3. ``cropn(tiles_info,xmax)``
 
-``cropconnected(tiles_info)`` crops the tiling to the connected component of tile at position ``[0]^n`` (as given by _tiles information_).
-
-**Obsolete:** ``cropn(tiles_info,xmax)`` crops the tiling (as _tiles information_) in order to keep only tiles living within the hypercube ``[-xmax,xmax]^n``. This is not exact, because it considers the second element of _tiles informaion_ Array as the tile coordinates, however this is the number of multigrid lines (in each of the ``n`` directions) before the intersection.
+Crops the tiling (as _tiles information_) in order to keep only tiles _living_ within the hypercube ``[-xmax,xmax]^n``, where _living_ is relative to the corresponding intersection point.
+This is based on the second element of _tiles informaion_ Array as a sufficient approximation of the tile coordinates (it gives the number of multigrid lines before the intersection, in each of the ``n`` directions).
 
 #### 4. ``draw2(directions,tiles_info)``
 
