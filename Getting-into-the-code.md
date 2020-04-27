@@ -14,6 +14,8 @@ Apart from that, all files are mutually independent, each one adding either a Fe
 
 # Main Objects
 
+### ``Tile``
+
 A ``Tile`` contains:  
 * an ``id`` (expected to be unique) which can be anything (Arrays may be convenient),
 * an Array of its ``ǹeighors``' ``id`` and
@@ -22,10 +24,17 @@ A ``Tile`` contains:
 * an Array of points of the form ``[x_1,y_1,x_2,y_2,...,x_k,y_k]`` defining its ``bounds``, _i.e._ the vertices of the polygon to be drawn in the Canvas,
 * its stability threshold ``lim`` (it will topple when ``sand >= lim``).
 
-A ``Tiling`` is constructed from an Array of ``Tile``.
+The ``Tile`` constructor is invoked as ``new Tile(id, neighbors, bounds, lim);``. One may then manually set some ``.sand`` content for decoration (default at ``0``).
+
+### ``Tiling``
+
+A ``Tiling`` is constructed from an Array of ``Tile``.  
+The constructor is invoked as ``new Tiling(tiles);``, with two optional arguments:
+* a ``Boolean`` to show (``false``) or hide (``true``) the tiling. Default is ``false``, user may have no reason to set it to ``false`` (copies of the tiling configuration are hidden during some operations such as identity computation, via the ``Tiling`` method ``.hiddenCopy()``).
+* a ``Boolean`` to do nothing (``false``) or recenter (``true``) the tiling. The recentering puts coordinate ``(0,0)`` at the barycenter of all tile bounds. 
 
 # Debug tips
 
-In _Mouse controls_ panel there is a ``Select`` option printing a ``Tile`` Object in the JS Console. Although ``id``s are recomputed when calling ``new Tiling(...)``, one may get useful debug information.
+In _Mouse controls_ panel there is a ``Select`` option printing a ``Tile`` Object in the JS Console. Although ``id``s are recomputed when calling ``new Tiling(...)``, one may get useful debug information. Default is ``false``.
 
 It may also be convenient to set some tile ``.sand`` content to non-zero in order to identify it.
