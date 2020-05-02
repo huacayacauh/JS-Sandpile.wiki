@@ -6,9 +6,9 @@
 
 ``JS-Sandpile.html`` uses functions from all JS files (in ``js/`` folder), however if one JS file is missing, the corresponding buttons or features will produce an error but will not block the rest of the app.
 
-All JS files in ``Features/`` and ``TilingPresets/`` rely exclusively on ``App.js`` and ``Tiling.js``.
+All JS files in ``Features/`` and ``TilingPresets/`` rely exclusively on ``app.js`` and ``Tiling.js``.
 
-``App.js`` relies on ``Tiling.js`` and ``Features/ChangeDisplay.js``.
+``app.js`` relies on ``Tiling.js`` and ``Features/ChangeDisplay.js``.
 
 Apart from that, all files are mutually independent, each one adding either a Feature or a Tiling Preset.
 
@@ -22,6 +22,7 @@ A ``Tile`` contains:
   ``undefined`` if there is no neighbor (for tiles on the border), note that
   if ``neighbors[i]`` contains something not corresponding to a tile's ``id``, it will be considered as ``undefined`` by the ``Tiling`` constructor,
 * an Array of points of the form ``[x_1,y_1,x_2,y_2,...,x_k,y_k]`` defining its ``bounds``, _i.e._ the vertices of the polygon to be drawn in the Canvas,
+* its ``sand`` content (integer), and its ``prevSand`` content (for implementation purpose only),
 * its stability threshold ``lim`` (it will topple when ``sand >= lim``).
 
 The ``Tile`` constructor is invoked as ``new Tile(id, neighbors, bounds, lim);``. One may then manually set some ``.sand`` content for decoration (default at ``0``).
