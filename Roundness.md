@@ -21,7 +21,7 @@ The event listener calls asynchronously (``await``) the main function ``makeRoun
 
 Since tiles are polygons, the radius of a **circumscribed** circle (which is convex, that's the trick) can simply be computed as a ``Math.max`` on the distances of each tile ``bounds`` to coordinate ``(0,0)``, themselves computed with ``distance(xA,yA,xB,yB)`` from ``Utils/Geometry.js``. However the **inscribed** circle may be tangent to some tile edge! To this purpose we have implemented ``distancePointSegment(x,y,xA,yA,xB,yB)`` in ``Utils/Geometry.js``
 
-### ``circles_radii(tiling)``
+### In/circum-scribed circles: ``circles_radii(tiling)``
 
 Computes the radius of the inscribed and circumscribed circles of the entire tiling (all tiles).
 The former is an upper bound on the _outer radius_, and the latter is an upper bound on the _inner radius_.
@@ -36,7 +36,7 @@ The annoying part of this is to recover which edges of border tiles are on the b
   let circumscribed = Math.max(...borderDistances);
 ```
 
-### ``makeRoundnessFile(tiling)``
+### Main: ``makeRoundnessFile(tiling)``
 
 First set up _Max stable_ + _Identity_.
 
@@ -68,6 +68,35 @@ Updated at each step by ``tiling.get_roundness()``:
 * ``outerTiles``, the Array of all ``outerTiles`` (ids only, which are integers),
 * ``frontierTiles``, the Array of ``outerTiles`` having a neighbor in ``innerTiles``.
 
-### ``Tiling.get_roundness()``
+### Method doing the job: ``Tiling.get_roundness()``
 
-Separated into two phases according to ``innerTiles_touches_border``. TODO
+The method ``get_roundness()`` is added to the class ``Tiling``. It relies on global variables, and returns ``[outerRadius,innerRadius]`` for the current configuration.
+
+The procedure is separated into two phases (phase transitions are printed in the log), according to the Boolean value of ``innerTiles_touches_border`` which (as its name suggests) indicates whether some ``innerTiles`` are ``borderTiles``. A common closing computes ``outerRadius`` and ``innerRadius``.
+
+``Tile`` Objects and their attribute values are recovered from ``this.tiles[id]`` (where ``id`` are integers).
+
+#### Phase 1 (``innerTiles_touches_border == true``)
+
+In this case the sandpile behavior is still erratic, so ``outerTiles`` and ``frontierTiles`` are simply recomputed from scratch.
+* A FIFO Array of tiles ``tileStack`` is used to discover by BFS the set of ``outerTiles``.
+* ``frontierTiles`` are found by scanning the ``sand`` content of ``outerTiles``' ``neighbors``.
+* set ``innerTiles_touches_border = (borderTiles.filter(id => !outerTiles.includes(id)).length == 0);``.
+
+#### Phase 2 (``innerTiles_touches_border == false``)
+
+The circle now shrinks.
+
+> If it does not, meaning that some tile from ``frontierTiles`` of the last iteration is not anymore an ``outerTiles`` 
+> (checked with ``frontierTiles.filter(id => this.tiles[id].sand == this.tiles[id].limit-1).length != frontierTiles.length``),
+> then we recompute from scratch by calling phase 1
+> (phase transition is not logged, its just a hack).
+
+* Discover new ``outerTiles`` with a FIFO+BFS as in phase 1, starting from ``frontierTiles``.
+* ``frontierTiles`` are found as in phase 1, from ``frontierTiles`` and new ``outerTiles`` only to fasten the process.
+* check regression to phase 1, even if this should never happen when we are here: regression may happen during the hack above (calling phase 1).
+
+#### Common closing
+
+* ``outerRadius`` is basically computed as ``Math.min`` of ``frontierTiles.map(id => smallestDistancedict.get(id))``, with some special treatments when ``outerTiles`` is empty or contains all tiles (in this later case ``frontierTiles`` is empty and ``Math.min`` would return ``-Inifnity``...).
+* ``innerRadius`` is computed from a subset of ``innerTiles`` called ``innerTiles_sub``, and made from ``borderTiles`` plus neighbors of ``frontierTiles``. Then it is ``Math.max`` of ``innerTiles_sub.map(id => biggestDistancedict.get(id))``, with a special treatment when ``innerTiles`` is empty.
