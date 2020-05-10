@@ -4,6 +4,19 @@
 ! TODO: improve this section.
 ```
 
+We use a _Model/View/Controller_ design pattern, with:
+* the _View_ in ``JS-Sandpile.html`` and ``css/``,
+* the _Controller_ in ``js/app.js``,
+* the _Model_ in all other files of ``js/``:
+  * ``js/Tiling.js`` for the ``Tile`` and ``Tiling`` Objects (including **sandpile** logics),
+  * ``js/Features/`` for important features,
+  * ``js/TilingPresets/`` for [tiling presets](https://github.com/huacayacauh/JS-Sandpile/wiki/Available-Presets),
+  * ``js/Utils/`` for abstract functionalities and libraries.
+
+The tiling is render with library [three.js](https://threejs.org/) in ``Utils/three.min.js``.
+
+### File dependencies
+
 ``JS-Sandpile.html`` uses functions from all JS files (in ``js/`` folder), however if one JS file is missing, the corresponding buttons or features will produce an error but will not block the rest of the app.
 
 All JS files in ``Features/`` and ``TilingPresets/`` rely exclusively on ``app.js`` and ``Tiling.js``.
@@ -12,7 +25,21 @@ All JS files in ``Features/`` and ``TilingPresets/`` rely exclusively on ``app.j
 
 Apart from that, all files are mutually independent, each one adding either a Feature or a Tiling Preset.
 
-The tiling is render with library [three.js](https://threejs.org/).
+### _Controller_ ``app.js``
+
+The ``App`` object contains the sandpile canvas render using [three.js](https://threejs.org/),
+its main attribute is ``scene``, the ``three.Scene()`` Object.
+
+Many important **global state variables**:
+* ``app`` invoked as ``var app = new App();``, so that ``app.scene`` is the ``three.Scene()``,
+* ``currentTiling`` the current ``Tiling`` Object,
+* ``play = false``
+* ``it_per_frame`` the number of iterations per frame,
+* ``play`` the state of the start button,
+* ``delay`` the current delay (ms),
+* ``selectedTile`` the index of the mouse selected tile in ``currentTiling.tiles`` Array.
+
+Each GUI button basically calls some function of ``app.js``, which itself calls some functionality from ``Tiling.js`` or ``Feature/`` (which themselves may use ``Utils/``).
 
 # Main Objects
 
