@@ -19,13 +19,13 @@ The tiling is render with library [three.js](https://threejs.org/).
 ### ``Tile``
 
 A ``Tile`` contains:  
-* an ``id`` (expected to be unique) which can be anything (Arrays may be convenient),
+* an ``id`` (expected to be unique) which can be anything (Arrays may be convenient) (note that the ``Tiling`` constructor will overwrite all tile ``id`` as consecutive integers),
 * an Array of its ``ǹeighors``' ``id`` and
-  ``undefined`` if there is no neighbor (for tiles on the border), note that
-  if ``neighbors[i]`` contains something not corresponding to a tile's ``id``, it will be considered as ``undefined`` by the ``Tiling`` constructor,
-* an Array of points of the form ``[x_1,y_1,x_2,y_2,...,x_k,y_k]`` defining its ``bounds``, _i.e._ the vertices of the polygon to be drawn in the Canvas,
+  ``undefined`` if there is no neighbor (for tiles on the border) (note that the ``Tilling`` constructor will remove from ``neighbors`` anything that do not corresponds to a tile ``id``),
+* an Array of coordinates of the form ``[x_1,y_1,x_2,y_2,...,x_k,y_k]`` defining its ``bounds``, _i.e._ the vertices of the polygon to be drawn in the Canvas,
 * its ``sand`` content (integer), and its ``prevSand`` content (for implementation purpose only),
-* its stability threshold ``limit`` (it will topple when ``sand >= limit``).
+* its stability threshold ``limit`` (it will topple when ``sand >= limit``),
+* an Array of ``points`` indices corresponding the the triangulation of the tile to be drawn by ``three.Mesh`` (this is handled by the constructor of ``Tiling``).
 
 The ``Tile`` constructor is invoked as ``new Tile(id, neighbors, bounds, limit);``. One may then manually set some ``.sand`` content for decoration (default at ``0``).
 
@@ -39,8 +39,10 @@ The constructor is invoked as ``new Tiling(tiles);``, with two optional argument
 Main attributes of a ``Tiling``:
 * ``tiles`` is the Array of ``Tile``,
 * ``identity`` stores the identity configuration.
-* ``mesh`` (computer by the constructor) is the colored ``three.Mesh`` corresponding to the tiling (tiles are cut into triangles with ``Utils/earcut.js``),
-* ``wireFrame`` (computer by the constructor) is the ``three.LineSegments`` of tile edges.
+* ``mesh`` (computed by the constructor) is the colored ``three.Mesh`` corresponding to the tiling (tiles are cut into triangles with ``Utils/earcut.js``),
+* ``wireFrame`` (computed by the constructor) is the ``three.LineSegments`` of tile edges.
+* ``points`` (computed by the constructor) is the triplets of bound coordinates of the form ``[x_1,y_1,z_1,x_2,y_2,z_2,...,x_k,y_k,z_k]``, corresponding to vertices of the tile triangles.
+  The triangle points corresponding to a tile are indexed in ``Tile.points`` (by the constructor of ``Tiling``).
 
 Main methods of ``Tiling``:
 * ``iterate()`` computes one sandpile step,
