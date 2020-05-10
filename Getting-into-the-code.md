@@ -23,9 +23,9 @@ A ``Tile`` contains:
   if ``neighbors[i]`` contains something not corresponding to a tile's ``id``, it will be considered as ``undefined`` by the ``Tiling`` constructor,
 * an Array of points of the form ``[x_1,y_1,x_2,y_2,...,x_k,y_k]`` defining its ``bounds``, _i.e._ the vertices of the polygon to be drawn in the Canvas,
 * its ``sand`` content (integer), and its ``prevSand`` content (for implementation purpose only),
-* its stability threshold ``lim`` (it will topple when ``sand >= lim``).
+* its stability threshold ``limit`` (it will topple when ``sand >= limit``).
 
-The ``Tile`` constructor is invoked as ``new Tile(id, neighbors, bounds, lim);``. One may then manually set some ``.sand`` content for decoration (default at ``0``).
+The ``Tile`` constructor is invoked as ``new Tile(id, neighbors, bounds, limit);``. One may then manually set some ``.sand`` content for decoration (default at ``0``).
 
 ### ``Tiling``
 
