@@ -44,7 +44,8 @@ Main attributes of a ``Tiling``:
 
 Main methods of ``Tiling``:
 * ``iterate()`` computes one sandpile step,
-* ``getIdentity()`` computes the identity element of the sandpile group once, then recovers it from attribute ``identity``,
+* ``stabilize()`` reaches the stable configuration,
+* ``get_identity()`` computes the identity element of the sandpile group once, then recovers it from attribute ``identity``,
 * ``colorTiles()``, sets the color of each tile and (updates attribute ``mesh`` by calling ``colorTile`` on all elements of ``tiles`` Array),
 * many configuration manipulations (sand number/addition/subtraction at one position/everwhere, etc).
 
