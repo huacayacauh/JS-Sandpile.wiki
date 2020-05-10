@@ -12,6 +12,8 @@ All JS files in ``Features/`` and ``TilingPresets/`` rely exclusively on ``app.j
 
 Apart from that, all files are mutually independent, each one adding either a Feature or a Tiling Preset.
 
+The tiling is render with [three.js](https://threejs.org/).
+
 # Main Objects
 
 ### ``Tile``
@@ -33,6 +35,18 @@ A ``Tiling`` is constructed from an Array of ``Tile``.
 The constructor is invoked as ``new Tiling(tiles);``, with two optional arguments:
 * a ``Boolean`` to show (``false``) or hide (``true``) the tiling. Default is ``false``, user may have no reason to set it to ``false`` (copies of the tiling configuration are hidden during some operations such as identity computation, via the ``Tiling`` method ``.hiddenCopy()``).
 * a ``Boolean`` to do nothing (``false``) or recenter (``true``) the tiling. The recentering puts coordinate ``(0,0)`` at the barycenter of all tile bounds. 
+
+Main attributes of a ``Tiling``:
+* ``tiles`` is the Array of ``Tile``,
+* ``identity`` stores the identity configuration.
+* computer by the constructor: ``mesh`` is the colored ``three.Mesh`` corresponding to the tiling (tiles are cut into triangles with ``Utils/earcut.js``),
+* computer by the constructor: ``wireFrame`` is the ``three.LineSegments`` of tile edges.
+
+Main methods of ``Tiling``:
+* ``iterate()`` computes one sandpile step,
+* ``getIdentity()`` computes the identity element of the sandpile group once, then recovers it from attribute ``identity``,
+* ``colorTiles()``, sets the color of each tile and (updates attribute ``mesh`` by calling ``colorTile`` on all elements of ``tiles`` Array),
+* many configuration manipulations (sand number/addition/subtraction at one position/everwhere, etc).
 
 # Debug tips
 
