@@ -12,7 +12,7 @@ All JS files in ``Features/`` and ``TilingPresets/`` rely exclusively on ``app.j
 
 Apart from that, all files are mutually independent, each one adding either a Feature or a Tiling Preset.
 
-The tiling is render with [three.js](https://threejs.org/).
+The tiling is render with library [three.js](https://threejs.org/).
 
 # Main Objects
 
