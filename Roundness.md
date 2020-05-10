@@ -38,23 +38,36 @@ The annoying part of this is to recover which edges of border tiles are on the b
 
 ### ``makeRoundnessFile(tiling)``
 
-TODO
+First set up _Max stable_ + _Identity_.
+
+Get the value of checkbox ``roundShow`` in ``show_roundness``, whether to animate the roundness or not.  
+After computing the roundness (call to ``tiling.get_roundness()``) and then ``tiling.iterate()``:
+* add ``three.LineLoop`` to ``app.scene``,
+* wait for ``delay``,
+* update ``tiling.colorTiles()``.
+
+It **precomputes** some [Global variables](https://github.com/huacayacauh/JS-Sandpile/wiki/Roundness#Global-variables), initialize the others, and then the **main loop**:
+* iterate the tiling (``tiling.iterate()``) until stabilization, measuring the roundness at each step by calling ``tiling.get_roundness()``.
+
+Prints some logs, and compile roundness measure in a String ``roundness_file_text``
+in order to return the intended ``roundness_file``.
+
+The main technicalities are in ``tiling.get_roundness()``, which relies on some global variables to speed up the computation.
 
 ### Global variables
 
-// computed once
-var borderTiles = null; // tiles touching the border, ids only
-var smallestDistancedict = null; // smallest distance of each tile to (0,0)
-var biggestDistancedict = null; // biggest distance of each tile to (0,0)
-var inscribedCircleRadius = 0; // radius of inscribed circle
-var circumscribedCircleRadius = 0; // radius of circumscribed circle
+Computed once by ``makeRoundnessFile``:
+* ``borderTiles``, tiles touching the border (ids only, which are integers),
+* ``smallestDistancedict``, smallest distance of each tile to ``(0,0)`` (this also has to do with tile edges, see [Technical considerations](https://github.com/huacayacauh/JS-Sandpile/wiki/Roundness#Technical-considerations)),
+* ``biggestDistancedict``, biggest distance of each tile to ``(0,0)``,
+* ``inscribedCircleRadius``, radius of inscribed circle for the whole tiling (call to ``circles_raddi``),
+* ``circumscribedCircleRadius``, radius of circumscribed circle for the whole tiling  (call to ``circles_raddi``).
 
-// updated at each step
-var innerTiles_touches_border = true; // get_roundness is separated into two phases according to this
-var innerTiles_touches_border_previous = true; // to log phase transitions only once
-var outerTiles = null; // tiles at max-stable connected to the border, ids only
-var frontierTiles = null; // outerTiles having a neighbor in innerTiles (used in phase 2 only)
+Updated at each step by ``tiling.get_roundness()``:
+* ``innerTiles_touches_border = true;``, whether some ``innerTiles`` touch the border,
+* ``outerTiles``, the Array of all ``outerTiles`` (ids only, which are integers),
+* ``frontierTiles``, the Array of ``outerTiles`` having a neighbor in ``innerTiles``.
 
 ### ``Tiling.get_roundness()``
 
-TODO
+Separated into two phases according to ``innerTiles_touches_border``. TODO
