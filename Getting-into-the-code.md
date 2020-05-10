@@ -39,8 +39,8 @@ The constructor is invoked as ``new Tiling(tiles);``, with two optional argument
 Main attributes of a ``Tiling``:
 * ``tiles`` is the Array of ``Tile``,
 * ``identity`` stores the identity configuration.
-* computer by the constructor: ``mesh`` is the colored ``three.Mesh`` corresponding to the tiling (tiles are cut into triangles with ``Utils/earcut.js``),
-* computer by the constructor: ``wireFrame`` is the ``three.LineSegments`` of tile edges.
+* ``mesh`` (computer by the constructor) is the colored ``three.Mesh`` corresponding to the tiling (tiles are cut into triangles with ``Utils/earcut.js``),
+* ``wireFrame`` (computer by the constructor) is the ``three.LineSegments`` of tile edges.
 
 Main methods of ``Tiling``:
 * ``iterate()`` computes one sandpile step,
