@@ -66,7 +66,7 @@ The constructor is invoked as ``new Tiling(tiles);``, with two optional argument
 Main attributes of a ``Tiling``:
 * ``tiles`` is the Array of ``Tile``,
 * ``identity`` stores the identity configuration.
-* ``mesh`` (computed by the constructor) is the colored ``three.Mesh`` corresponding to the tiling (tiles are cut into triangles with ``Utils/earcut.js``),
+* ``mesh`` (computed by the constructor) is the colored ``three.Mesh`` corresponding to the tiling (tiles are cut into triangles with [Mapbox/earcut](https://github.com/mapbox/earcut) in ``Utils/earcut.js``),
 * ``wireFrame`` (computed by the constructor) is the ``three.LineSegments`` of tile edges.
 * ``points`` (computed by the constructor) is the triplets of bound coordinates of the form ``[x_1,y_1,z_1,x_2,y_2,z_2,...,x_k,y_k,z_k]``, corresponding to vertices of the tile triangles.
   The triangle points corresponding to a tile are indexed in ``Tile.points`` (by the constructor of ``Tiling``).
