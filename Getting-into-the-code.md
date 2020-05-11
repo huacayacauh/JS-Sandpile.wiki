@@ -1,9 +1,5 @@
 # Main Architeture
 
-```diff
-! TODO: improve this section.
-```
-
 We use a _Model/View/Controller_ design pattern, with:
 * the _View_ in ``JS-Sandpile.html`` and ``css/``,
 * the _Controller_ in ``js/app.js``,
