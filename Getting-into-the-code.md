@@ -33,7 +33,7 @@ its main attribute is ``scene``, the ``three.Scene()`` Object.
 Many important **global state variables**:
 * ``app`` invoked as ``var app = new App();``, so that ``app.scene`` is the ``three.Scene()``,
 * ``currentTiling`` the current ``Tiling`` Object,
-* ``play = false``
+* ``play = false``,
 * ``it_per_frame`` the number of iterations per frame,
 * ``play`` the state of the start button,
 * ``delay`` the current delay (ms),
