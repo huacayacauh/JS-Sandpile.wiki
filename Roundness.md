@@ -88,7 +88,7 @@ In this case the sandpile behavior is still erratic, so ``outerTiles`` and ``fro
 The circle now shrinks.
 
 > If it does not, meaning that some tile from ``frontierTiles`` of the last iteration is not anymore an ``outerTiles`` 
-> (checked with ``frontierTiles.filter(id => this.tiles[id].sand == this.tiles[id].limit-1).length != frontierTiles.length``),
+> (checked with ``frontierTiles.filter(id => this.tiles[id].sand != this.tiles[id].limit-1).length > 0``),
 > then we recompute from scratch by calling phase 1
 > (phase transition is not logged, its just a hack).
 
