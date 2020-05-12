@@ -61,7 +61,9 @@ The constructor is invoked as ``new Tiling(tiles);``, with two optional argument
 
 Main attributes of a ``Tiling``:
 * ``tiles`` is the Array of ``Tile``,
-* ``identity`` stores the identity configuration.
+* ``identity`` stores the identity of the sandpile group (declared in method ``.get_identity()``),
+* ``super_identity`` stores the super identity of the sandpile group, ``3m-(3m)°`` (declared in method ``.get_inverse()``),
+* ``hide=false`` indicates whether to render the tiling in the canvas (used by ``.hiddenCopy()`` to copy the current configuration),
 * ``mesh`` (computed by the constructor) is the colored ``three.Mesh`` corresponding to the tiling (tiles are cut into triangles with [Mapbox/earcut](https://github.com/mapbox/earcut) in ``Utils/earcut.js``),
 * ``wireFrame`` (computed by the constructor) is the ``three.LineSegments`` of tile edges.
 * ``points`` (computed by the constructor) is the triplets of bound coordinates of the form ``[x_1,y_1,z_1,x_2,y_2,z_2,...,x_k,y_k,z_k]``, corresponding to vertices of the tile triangles.
@@ -70,7 +72,9 @@ Main attributes of a ``Tiling``:
 Main methods of ``Tiling``:
 * ``iterate()`` computes one sandpile step,
 * ``stabilize()`` reaches the stable configuration,
-* ``get_identity()`` computes the identity element of the sandpile group once, then recovers it from attribute ``identity``,
+* ``get_identity()`` computes the identity element of the sandpile group once, as ``(2m-(2m)°)°``, then recovers it from attribute ``.identity``,
+* ``get_inverse()`` computes the inverse (sandpile group) of the current configuration (assumed to be recurrent without check), as ``(3m-(3m)°-c)°``, and stores ``3m-(3m)°`` in attribute ``.super_identity``  for faster subsequent inverse computations,
+* ``hiddenCopy()`` creates a copy of the configuration, as a Tiling Object without rendering it (only ``id``, ``neighbors``, ``limit`` and ``sand`` from tiles are copied, no ``bounds`` and ``Tiling.hide=true``),
 * ``colorTiles()``, sets the color of each tile and (updates attribute ``mesh`` by calling ``colorTile`` on all elements of ``tiles`` Array),
 * many configuration manipulations (sand number/addition/subtraction at one position/everwhere, etc).
 
