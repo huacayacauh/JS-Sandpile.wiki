@@ -100,3 +100,14 @@ The circle now shrinks.
 
 * ``outerRadius`` is basically computed as ``Math.min`` of ``frontierTiles.map(id => smallestDistancedict.get(id))``, with some special treatments when ``outerTiles`` is empty or contains all tiles (in this later case ``frontierTiles`` is empty and ``Math.min`` would return ``-Inifnity``...).
 * ``innerRadius`` is computed from a subset of ``innerTiles`` called ``innerTiles_sub``, and made from ``borderTiles`` plus neighbors of ``frontierTiles``. Then it is ``Math.max`` of ``innerTiles_sub.map(id => biggestDistancedict.get(id))``, with a special treatment when ``innerTiles`` is empty.
+
+# Roundness Fast
+
+In order to improve the speed, ``makeRoundnessFileFast(tiling)`` is a faster version of roundness computing only phase 2:
+* iterate until phase 2 is reached, _i.e._ all ``borderTiles`` are ``outerTiles`` (checked with ``(borderTiles.filter(id => tiling.tiles[id].sand != tiling.tiles[id].limit-1).length > 0)``),
+* then record roundness, **expecting no regresion of ``frontierTiles``**, _i.e._ ``frontierTiles`` from the previous iteration are still ``outerTiles`` of the current iteration (otherwise a **_warning_** message is logged).
+
+We then try to optimize some parts of the code for phase 2 as follows _(to be completed)_:
+* (of course) exploit the expected assumption,
+* remove duplicates from BFS stacks,
+* _TODO_.
