@@ -103,8 +103,11 @@ The circle now shrinks.
 
 # Roundness Fast
 
-In order to improve the speed, ``makeRoundnessFileFast(tiling)`` is a faster version of roundness computing only phase 2:
-* iterate until phase 2 is reached, _i.e._ all ``borderTiles`` are ``outerTiles`` (checked with ``(borderTiles.filter(id => tiling.tiles[id].sand != tiling.tiles[id].limit-1).length > 0)``),
+In order to improve the speed, ``makeRoundnessFileFast(tiling)`` is a faster version of roundness, computing only phase 2:
+* iterate until phase 2 is reached, _i.e._ all ``borderTiles`` are ``outerTiles``; checked with
+```javascript
+(borderTiles.filter(id => tiling.tiles[id].sand != tiling.tiles[id].limit-1).length > 0)
+```
 * then record roundness, **expecting no regresion of ``frontierTiles``**, _i.e._ ``frontierTiles`` from the previous iteration are still ``outerTiles`` of the current iteration (otherwise a **_warning_** message is logged).
 
 We then try to optimize some parts of the code for phase 2 as follows _(to be completed)_:
