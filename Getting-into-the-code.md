@@ -72,8 +72,9 @@ Main attributes of a ``Tiling``:
 Main methods of ``Tiling``:
 * ``iterate()`` computes one sandpile step,
 * ``stabilize()`` reaches the stable configuration,
-* ``get_identity()`` computes the identity element of the sandpile group once, as ``(2m-(2m)°)°``, then recovers it from attribute ``.identity``,
-* ``get_inverse()`` computes the inverse (sandpile group) of the current configuration (assumed to be recurrent without check), as ``(3m-(3m)°-c)°``, and stores ``3m-(3m)°`` in attribute ``.super_identity``  for faster subsequent inverse computations,
+* ``get_maxStable()`` returns the _maximum stable_ configuration ``m`` with ``t.sand = t.limit-1`` for each tile ``t``,
+* ``get_identity()`` computes the _identity_ element of the sandpile group once, as ``(2m-(2m)°)°``, then recovers it from attribute ``.identity``,
+* ``get_inverse()`` computes the _inverse_ (sandpile group) of the current configuration (assumed to be recurrent without check), as ``(3m-(3m)°-c)°``, and stores ``3m-(3m)°`` in attribute ``.super_identity``  for faster subsequent inverse computations,
 * ``hiddenCopy()`` creates a copy of the configuration, as a Tiling Object without rendering it (only ``id``, ``neighbors``, ``limit`` and ``sand`` from tiles are copied, no ``bounds``, and ``Tiling.hide=true``),
 * ``colorTiles()``, sets the color of each tile and (updates attribute ``mesh`` by calling ``colorTile`` on all elements of ``tiles`` Array),
 * many configuration manipulations (sand number/addition/subtraction at one position/everwhere, etc).
