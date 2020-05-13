@@ -110,7 +110,6 @@ In order to improve the speed, ``makeRoundnessFileFast(tiling)`` is a faster ver
 ```
 * then record roundness, **expecting no regresion of ``frontierTiles``**, _i.e._ ``frontierTiles`` from the previous iteration are still ``outerTiles`` of the current iteration (otherwise a **_warning_** message is logged).
 
-We then try to optimize some parts of the code for phase 2 as follows _(to be completed)_:
-* (of course) exploit the expected assumption,
+Some experiments led to the conclusion that updating ``outerTiles`` initially takes more than 90% of ``makeRoundnessFileFast`` execution time. Apart from (of course) exploiting the expected assumption on ``frontierTiles``, we therefore made the following optimizations _(to be completed)_:
 * remove duplicates from BFS stacks,
 * _TODO_.
