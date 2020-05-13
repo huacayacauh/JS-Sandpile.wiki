@@ -106,13 +106,27 @@ The circle now shrinks.
 In order to improve the speed, ``makeRoundnessFileFast(tiling)`` is a faster version of roundness, computing only phase 2:
 * iterate until phase 2 is reached, _i.e._ all ``borderTiles`` are ``outerTiles``; checked with
 ```javascript
-(borderTiles.filter(id => tiling.tiles[id].sand != tiling.tiles[id].limit-1).length > 0)
+borderTiles.filter(id => tiling.tiles[id].sand != tiling.tiles[id].limit-1).length > 0
 ```
 * then record roundness, **expecting no regression of ``frontierTiles``**, _i.e._ ``frontierTiles`` from the previous iteration are still ``outerTiles`` of the current iteration (otherwise a **_warning_** message is logged).
 
-Some experiments (see lines with ``//TIME``, now fully in comments) led to the conclusion that updating ``outerTiles`` initially took more than 90% of ``makeRoundnessFileFast`` execution time. We therefore made the following optimizations on the BFS search of new ``outerTiles`` based on ``tileStack``:
-* start with neighbors of ``frontierTiles``,
-* remove duplicates from BFS stacks,
-* do not push twice the same tile to ``tileStack``, via ``checkedTiles`` (initially including ``frontierTiles``),
-* remove ``frontierTiles`` from ``tilesStack`` (recall that we assume no regression of ``frontierTiles``),
-* _TODO_.
+#### Optimizations
+
+Some experiments (see lines with ``//TIME``, now fully in comments) led to the conclusion that updating ``outerTiles`` initially took more than 90% of ``makeRoundnessFileFast`` execution time. We therefore made the following optimizations on the BFS search for new ``outerTiles`` based on ``tileStack``:
+* **main**: use ``outerTiles_sub`` maintained as the subset of outerTiles being frontierTiles or neighbors of frontierTiles (the main slowdown was caused by some use of ``outerTiles.includes(id)`` for each element of ``tileStack``, but ``outerTiles`` was growing until containing all tiling's tiles),
+* start the ``tileStack`` only with the neighbors of ``frontierTiles`` which are not ``outerTiles`` (not in ``outerTiles_sub``), this uses our assumption about no regression of ``frontierTiles``,
+* add no already known ``outerTiles`` (``outerTiles_sub``) to ``tileStack``,
+* remove duplicates in initializations of ``tileStack`` and ``outerTiles_sub``.
+
+#### Running times
+
+The running times of ``makeRoundnessFileFast`` are now as follows, for a square grid of size ``150x150`` on a standard machine (only phase 2 is recorded):
+* total time: 8964 ms,
+* total time updating ``outerTiles`` (``outerTiles_sub``): 6445 ms,
+* total time updating ``frontierTiles``: 111 ms,
+* total time computing ``outerRadius``: 62 ms,
+* total time computing ``innerRadius``: 131 ms,
+* total time ``tiling.iterate()``: 738 ms,
+* total time checking regression of ``frontierTiles``: 11 ms.
+
+Still 72% of the time spend on searching for ``outerTiles``, but 4 to 5 times faster than initially :v: 
