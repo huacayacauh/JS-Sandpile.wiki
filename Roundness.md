@@ -108,8 +108,11 @@ In order to improve the speed, ``makeRoundnessFileFast(tiling)`` is a faster ver
 ```javascript
 (borderTiles.filter(id => tiling.tiles[id].sand != tiling.tiles[id].limit-1).length > 0)
 ```
-* then record roundness, **expecting no regresion of ``frontierTiles``**, _i.e._ ``frontierTiles`` from the previous iteration are still ``outerTiles`` of the current iteration (otherwise a **_warning_** message is logged).
+* then record roundness, **expecting no regression of ``frontierTiles``**, _i.e._ ``frontierTiles`` from the previous iteration are still ``outerTiles`` of the current iteration (otherwise a **_warning_** message is logged).
 
-Some experiments led to the conclusion that updating ``outerTiles`` initially takes more than 90% of ``makeRoundnessFileFast`` execution time. Apart from (of course) exploiting the expected assumption on ``frontierTiles``, we therefore made the following optimizations _(to be completed)_:
+Some experiments (see lines with ``//TIME``, now fully in comments) led to the conclusion that updating ``outerTiles`` initially took more than 90% of ``makeRoundnessFileFast`` execution time. We therefore made the following optimizations on the BFS search of new ``outerTiles`` based on ``tileStack``:
+* start with neighbors of ``frontierTiles``,
 * remove duplicates from BFS stacks,
+* do not push twice the same tile to ``tileStack``, via ``checkedTiles`` (initially including ``frontierTiles``),
+* remove ``frontierTiles`` from ``tilesStack`` (recall that we assume no regression of ``frontierTiles``),
 * _TODO_.
