@@ -110,6 +110,8 @@ borderTiles.filter(id => tiling.tiles[id].sand != tiling.tiles[id].limit-1).leng
 ```
 * then record roundness, **expecting no regression of ``frontierTiles``**, _i.e._ ``frontierTiles`` from the previous iteration are still ``outerTiles`` of the current iteration (otherwise a **_warning_** message is logged).
 
+The first line of the output file contains the starting step of phase 2.
+
 #### Optimizations
 
 Some experiments (see lines with ``//TIME``, now fully in comments) led to the conclusion that updating ``outerTiles`` initially took more than 90% of ``makeRoundnessFileFast`` execution time. We therefore made the following optimizations on the BFS search for new ``outerTiles`` based on ``tileStack``:
