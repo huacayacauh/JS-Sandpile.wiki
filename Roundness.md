@@ -1,4 +1,4 @@
-Click on the _Roundness_ button creates a file with the roundness measures, from the code in ``Features/Roundness.js``.
+Click on the _Compute roundness file_ button creates a file with the roundness measures, from the code in ``Features/Roundness.js``.
 Try to run the stabilization of _Max stable_ + _Identity_ on some tiling, and you will understand why we are talking about some "roundness".
 
 # Definition
