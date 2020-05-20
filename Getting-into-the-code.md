@@ -84,3 +84,8 @@ Main methods of ``Tiling``:
 In _Mouse controls_ panel there is a ``Select`` option printing a ``Tile`` Object in the JS Console. Although ``id``s are recomputed when calling ``new Tiling(...)``, one may get useful debug information. Default is ``false``.
 
 It may also be convenient to set some tile ``.sand`` content to non-zero in order to identify it.
+
+# Batch processings
+
+In order to run multiple simulations on after the other, one can write some function in ``js/Features/Batch_processings.js`` (calling the desired functionalities as if user clicks on the app, generating datas...),
+and add an associated button in the _Control bar_.
