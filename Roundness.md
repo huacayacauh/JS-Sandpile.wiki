@@ -155,3 +155,15 @@ Some experiments (see lines with ``//TIME``, now fully in comments) led to the c
 * remove duplicates in initializations of ``tileStack`` and ``outerTiles_sub``.
 
 It is now 4 to 5 times faster than initially :v: 
+
+# Show Xscribed radii
+
+The slider button calls ``radii()`` to display (in _Control bar_) and show (in _canvas_) the inscribed and circumscribed radii of the current tiling.
+
+# Show current roundness
+
+The slider button calls ``roundness()`` to display (in _Control bar_) and show (in _canvas_) the outer and inner radii of the current configuration.
+
+# Export frontier to TIKZ
+
+Calls ``export_frontierTikz()`` to export the frontier (edges between inner and outer tiles) of the current configuration to tikz, with outer and inner radii.
