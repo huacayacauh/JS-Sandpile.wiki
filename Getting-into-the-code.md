@@ -87,5 +87,8 @@ It may also be convenient to set some tile ``.sand`` content to non-zero in orde
 
 # Batch processings
 
-In order to run multiple simulations on after the other, one can write some function in ``js/Features/Batch_processings.js`` (calling the desired functionalities as if user clicks on the app, generating datas...),
-and add an associated button in the _Control bar_.
+In order to run multiple (offline) simulations on after the other, one can write some function in ``js/Features/Batch_processings.js``, and add an associated button in the _Control bar_. These functions may call the desired functionalities as if user clicks on the app, generating datas, etc.  
+The functions already implemented are:
+* ``batch_identities()`` computes some (big) identity elements and export them as ``.json`` files,
+* ``batch_roundness()`` runs ``makeRoundnessFileFast`` on the tilings for which the user gives ``.json`` files of the identities (this includes file prompt, which may be useful to compute identities only once and reuse them for multiple simulations),
+* ``batch_frontiers()`` computes the frontiers on the configurations at the beginning of phase 2 on some tilings, for which the user is prompted to give a precise list of identities (number of steps needed to reach the beginning of phase 2 are _hard coded_).
