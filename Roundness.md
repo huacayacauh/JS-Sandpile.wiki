@@ -3,7 +3,7 @@ Try to run the stabilization of _Max stable_ + _Identity_ on some tiling, and yo
 
 # Definition
 
-The formal definition is given is [this arXiv article](TODO). Given a configuration, the set of tiles is partitioned into:
+The formal definition of ``roundness`` is given is [this arXiv article](https://arxiv.org/abs/2006.06254). Given a configuration, the set of tiles is partitioned into:
 * ``outerTiles`` for ``Tile`` Object ``t``  having ``t.sand = t.limit-1`` grains **and** connected to the border by a path of tiles also having ``.sand = .limit-1``,
 * ``innerTiles`` for all other ``Tile`` Objects.
 
