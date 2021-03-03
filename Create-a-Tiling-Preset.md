@@ -76,4 +76,6 @@ And of course, include ``mytilingscript.js`` at the end of ``JS-Sandpile.html``:
 ```javascript
 <script src="./js/TilingPresets/mytilingscript.js"></script>
 ```
+**caution: method names must be unique (otherwise javascipt understands it as a redefinition).**
+
 You are done!
