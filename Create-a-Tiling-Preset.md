@@ -79,3 +79,10 @@ And of course, include ``mytilingscript.js`` at the end of ``JS-Sandpile.html``:
 **caution: method names must be unique (otherwise javascipt understands it as a redefinition).**
 
 You are done!
+
+## Extra: how-to add new GUI Parameters to Tiling selection
+
+1. in  ``JS-Sandpile.html``: add a control in section ``Tiling-specific controls``, with ``id="p_yourid"`` in ``span``, and ``id="yourid"`` in ``input``;
+1. in ``js/app.js``: add a few lines in ``[4.5] drawTiling`` (copy+adapt);
+1. in ``js/Features/ChangeDiscplay.js``: add your param to ``params`` in ``[3.0] hideParams``;
+1. in your function called to generate the tiling (presumably in ``js/TilingPresets/yourtiling.js``): add the id of your new parameter to the list of arguments in curly brakets.
