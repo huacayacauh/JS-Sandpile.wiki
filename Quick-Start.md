@@ -4,9 +4,9 @@ Welcome to JS-Sandpile ! You can either:
 then start simulating sandpiles.
 
 The application is divided into 3 distinct parts :  
-* The _Top bar_, which controls the display pace and visualization options,
-* The _Control bar_ (left), which contains all controls relative to the tilings and sandpiles,
-* The _Canvas_, where you see the sandpile.
+* the _Top bar_, which controls the display pace and visualization options,
+* the _Control bar_ (left), which contains all controls relative to the tilings and sandpiles,
+* the _Canvas_, where you see the sandpile.
 
 First, select a tiling in the upper part of the _Control bar_ (_Tiling selection_), then click **Make Tiling**
 to create and display a tiling in the _Canvas_.
