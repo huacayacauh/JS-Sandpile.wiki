@@ -11,7 +11,7 @@ so far one of:
    IMPORTANT: Penrose tile sides are 1 and 1.618 units long,
       and you may choose ``Iteration`` big enough to fill this
       (Penrose tilings have a symmetry of order four: iterations n and n+4 will look the same).
-   BUT: svg generation scales up distances by a hardcoded factor 2 (but... why?).
+   BUT: svg generation scales up distances by a hardcoded factor 10.
    ```
    * ``Knotch width`` is more or less the knotch size.
 3. In the **Import/Export** panel click ``Export to SVG for laser cut``.
@@ -19,6 +19,13 @@ so far one of:
 You get a ``.svg`` file with tile sides and knotches as svg _black_ ``line`` markups,
 and engravings ellipses as _red_ ``path`` markups (tricky format).
 Hopefuly all this without repetition, to avoid laser-cutting twice the same curve.
+
+To laser-cut the ``.svg``, in **Inkscape**, you may:
+
+1. convert svg ``lines`` to svg ``path``: select all then menu Path > Object to Path,
+2. ungroup the svg objects: select all then menu Object > Ungroup.
+
+Then exporting to ``.dxf`` gives the expected color layers in **RDCam**.
 
 # How it works
 
