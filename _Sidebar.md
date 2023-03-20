@@ -13,4 +13,4 @@ Code
 * [Tech. indexing](Technical-indexing)
 
 Extra
-* [Laser-cut & 3d print](Laser-cut)
+* [Laser-cut & 3d print](Laser-cut-&-3d-print)
