@@ -1,4 +1,4 @@
-# How to use
+# Laser cut: How to use
 
 1. In the **Tilings selection** panel choose a ``Laser-cut`` tiling,
 so far one of:  
@@ -27,7 +27,7 @@ To laser-cut the ``.svg``, in **Inkscape**, you may:
 
 Then exporting to ``.dxf`` gives the expected color layers in **RDCam**.
 
-# How it works
+# Laser cut: How it works
 
 There is basically one dedicated tiling generation function per tiling to laser-cut, which:
 
@@ -57,4 +57,10 @@ More technical details:
    3. generate engraving lines as **SVG** ``line`` markups,
    4. generate engraving arcs as **SVG** ``path M A`` markups
    (the format is awful, see [the documentation](https://www.w3.org/TR/SVG/paths.html#PathDataEllipticalArcCommands)).
+
+# 3d print: How to use
+
+1. Set (mm for 1 unit, usually tilings have unit/golden side length) the ``Side length``, ``Side width``, ``Height`` and ``Hole radius`` (hole for you pencil to mark tile bounds), then click ``Export to openscad for 3d print``. You get a ``.scad`` file.
+2. Open your ``.scad`` file with OpenSCAD. You may need to set ``parameters > advanced > turn off rendering at`` to a greater value, then render the model (``F6``, it takes around 10 minutes for 100 tiles...) and export it to ``.stl``.
+3. Slice and print.
 
