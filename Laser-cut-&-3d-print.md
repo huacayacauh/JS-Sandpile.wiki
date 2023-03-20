@@ -60,6 +60,8 @@ More technical details:
 
 # 3d print: How to use
 
+JS-Sandpile has a feature to export a tiling to 3d print it, as a kind of pencil ruler.
+
 1. Set (mm for 1 unit, usually tilings have unit/golden side length) the ``Side length``, ``Side width``, ``Height`` and ``Hole radius`` (hole for you pencil to mark tile bounds), then click ``Export to openscad for 3d print``. You get a ``.scad`` file.
 2. Open your ``.scad`` file with OpenSCAD. You may need to set ``parameters > advanced > turn off rendering at`` to a greater value, then render the model (``F6``, it takes around 10 minutes for 100 tiles...) and export it to ``.stl``.
 3. Slice and print.
