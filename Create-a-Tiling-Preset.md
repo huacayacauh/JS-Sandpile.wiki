@@ -64,20 +64,6 @@ Tiling.mytiling = function({width, height}={}){
   return new Tiling(tiles);
 ```
 
-#### How to add a new Tiling parameter
-
-For example, to add the integer parameter ``myparam``:
-
-- in ``JS-Sandpile.html``: below the tiling list in ``<!-- Main Controls -->``, create a ``<span>`` with ``<input>`` such as (the ``id``s ``p_myparam`` then ``myparam`` are important):
-```javascript
-<span id="p_myparam" style="display:none;">
-My new parameter :
-    <input type="number" id="myparam" min="0" value="1" style="width: 50px;" />
-<br></span>
-```
-- in ``js/Features/ChangeDisplay.js `` section ``[ 3.0 ]``, add you parameter to Array ``params`` in function ``hideParams()``
-(this function scans your tiling creation function as a string to obtain its parameters and show them ; the ``p_`` trick is used here).
-
 ## 2. Edit ``JS-Sandpile.html``
 
 Once the tiling generation JS file is done, you need to add an item to the ``Tiling selection`` menu:
