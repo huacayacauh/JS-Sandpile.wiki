@@ -66,8 +66,7 @@ JS-Sandpile has a feature to export a tiling to 3d print it, as a kind of pencil
 2. Open your ``.scad`` file with OpenSCAD. You may need to set ``parameters > advanced > turn off rendering at`` to a greater value, then render the model (``F6``, it takes around 10 minutes for 100 tiles...) and export it to ``.stl``.
 3. Slice and print.
 
-# Note on P0 implementation
+# Note on Penrose P0 implementation
 
-* Global variable ``roundedCorners`` for the segments corresponding to rounded corners: replaced with rounded corners at svg creation.
-* In ``PenroseP0-splitP2P3`` the tiles are named according to the following picture:
-
+* Global variable ``roundedCorners`` for the segments (with angles) corresponding to rounded corners to be replaced at svg creation.
+* In ``PenroseP0-splitP2P3.js`` the tiles are named according to the following picture:
