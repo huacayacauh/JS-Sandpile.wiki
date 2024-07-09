@@ -69,6 +69,6 @@ JS-Sandpile has a feature to export a tiling to 3d print it, as a kind of pencil
 # Note on Penrose P0 implementation
 
 * Global variable ``roundedCorners`` for the segments (with angles) corresponding to rounded corners to be replaced at svg creation.
-* In ``PenroseP0-splitP2P3.js`` the tiles are named according to the following picture:
-
+* In ``PenroseP0-splitP2P3.js`` the tiles are named according to the following picture:   
+  ![](https://github.com/huacayacauh/JS-Sandpile/blob/master/files/P0-design.jpg)  
   Arrows are cut along red marks, pairs of tiles are designed to be glued together so that flipping gives fat1 <-> fat2 and thin1 <-> thin2.
